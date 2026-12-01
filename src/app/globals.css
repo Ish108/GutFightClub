@@ -3042,13 +3042,13 @@
     max-width: var(--container-wide);
     flex: 1 1 auto;
     display: flex;
-    align-items: center;
-    padding: var(--space-4) var(--gutter-mobile) var(--space-6);
+    align-items: flex-start;
+    padding: var(--space-5) var(--gutter-mobile) var(--space-6);
   }
 
   @media (min-width: 48rem) {
     .clock-split-shell {
-      padding: var(--space-4) var(--gutter) var(--space-5);
+      padding: var(--space-6) var(--gutter) var(--space-6);
     }
   }
 
@@ -3057,7 +3057,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
-    align-items: center;
+    align-items: start;
   }
 
   @media (min-width: 64rem) {
