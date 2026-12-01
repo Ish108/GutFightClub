@@ -1,0 +1,840 @@
+/* ==========================================================================
+   SECTION 5 UPGRADES — VOKU STEPPED Z-DEPTH CONVEYOR & CHAMPA GALI MAP
+   Strict Token Contract: zero raw hex, zero raw length literals, zero raw time literals.
+   ========================================================================== */
+
+@layer components {
+  /* ------------------------------------------------------------------------
+     PART A — VOKU.STUDIO STEPPED Z-DEPTH INFINITE MEDIA CONVEYOR
+     ------------------------------------------------------------------------ */
+  .voku-gallery-root {
+    position: relative;
+    width: 100%;
+    padding-top: var(--space-5);
+    background-color: var(--color-obsidian);
+    color: var(--color-white);
+    border-bottom: var(--border-hairline) solid var(--color-border-dark);
+    overflow-x: clip;
+  }
+
+  @media (min-width: 48rem) {
+    .voku-gallery-root {
+      padding-top: var(--space-7);
+    }
+  }
+
+  .voku-top-bar {
+    width: 100%;
+    background-color: var(--color-obsidian-deep);
+    border-bottom: var(--border-hairline) solid var(--color-border-dark);
+  }
+
+  .voku-top-bar-inner {
+    margin-inline: auto;
+    max-width: var(--container-wide);
+    padding: var(--space-3) var(--gutter-mobile);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  @media (min-width: 48rem) {
+    .voku-top-bar-inner {
+      padding-inline: var(--gutter);
+    }
+  }
+
+  .voku-top-left {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .voku-live-dot {
+    width: var(--replay-rec-dot-size);
+    height: var(--replay-rec-dot-size);
+    border-radius: var(--radius-circle);
+    background-color: var(--color-red);
+    flex-shrink: 0;
+    animation: guts-replay-rec-blink var(--dur-replay-rec) var(--ease-in-out) infinite;
+  }
+
+  .voku-top-tag {
+    font-family: var(--font-cond);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-eyebrow);
+    color: var(--color-white);
+    text-transform: uppercase;
+  }
+
+  .voku-top-cue {
+    font-family: var(--font-cond);
+    font-size: var(--text-micro);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-hud);
+    color: var(--color-text-dark-muted);
+    text-transform: uppercase;
+  }
+
+  /* Main Stepped Pyramid Conveyor Stage */
+  .voku-stage {
+    position: relative;
+    width: 100%;
+    height: var(--voku-stage-h-mob);
+    overflow: hidden;
+    background-color: var(--color-obsidian);
+    background-image:
+      linear-gradient(
+        to right,
+        var(--color-grid-line) var(--border-hairline),
+        transparent var(--border-hairline)
+      ),
+      linear-gradient(
+        to bottom,
+        var(--color-grid-line) var(--border-hairline),
+        transparent var(--border-hairline)
+      );
+    background-size: var(--hero-grid-size) var(--hero-grid-size);
+    background-position: center;
+    cursor: grab;
+    user-select: none;
+    touch-action: pan-y;
+  }
+
+  .voku-stage[data-dragging="true"] {
+    cursor: grabbing;
+  }
+
+  @media (min-width: 48rem) {
+    .voku-stage {
+      height: var(--voku-stage-h);
+    }
+  }
+
+  /* Subtle Architectural Corner Brackets */
+  .voku-stage-bracket {
+    position: absolute;
+    z-index: var(--z-hud);
+    width: var(--hud-bracket-size);
+    height: var(--hud-bracket-size);
+    border-color: var(--color-border-dark-strong);
+    border-style: solid;
+    border-width: var(--space-0);
+    pointer-events: none;
+  }
+
+  .voku-stage-bracket-tl {
+    top: var(--space-4);
+    left: var(--space-4);
+    border-top-width: var(--border-hairline);
+    border-left-width: var(--border-hairline);
+  }
+
+  .voku-stage-bracket-tr {
+    top: var(--space-4);
+    right: var(--space-4);
+    border-top-width: var(--border-hairline);
+    border-right-width: var(--border-hairline);
+  }
+
+  .voku-stage-bracket-bl {
+    bottom: var(--space-4);
+    left: var(--space-4);
+    border-bottom-width: var(--border-hairline);
+    border-left-width: var(--border-hairline);
+  }
+
+  .voku-stage-bracket-br {
+    bottom: var(--space-4);
+    right: var(--space-4);
+    border-bottom-width: var(--border-hairline);
+    border-right-width: var(--border-hairline);
+  }
+
+  /* Subtle Monumental PROOF Backdrop behind the Pyramid */
+  .voku-watermark-layer {
+    position: absolute;
+    inset: var(--space-0);
+    z-index: var(--z-watermark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-inline: var(--gutter-mobile);
+    pointer-events: none;
+  }
+
+  .voku-watermark-title {
+    margin: var(--space-0);
+    font-family: var(--font-display);
+    font-size: var(--text-proof-display);
+    line-height: var(--leading-none);
+    letter-spacing: var(--tracking-watermark);
+    color: var(--color-watermark);
+    -webkit-text-stroke: var(--border-hairline) var(--color-watermark-stroke);
+    text-transform: uppercase;
+  }
+
+  .voku-stage-vignette {
+    position: absolute;
+    inset: var(--space-0);
+    z-index: var(--z-hud);
+    pointer-events: none;
+    background: linear-gradient(
+      to right,
+      var(--color-obsidian) 0%,
+      transparent 12%,
+      transparent 88%,
+      var(--color-obsidian) 100%
+    );
+  }
+
+  /* Pure-GPU Card Track */
+  .voku-track {
+    position: absolute;
+    inset: var(--space-0);
+    z-index: var(--z-stage);
+    width: 100%;
+    height: 100%;
+    isolation: isolate;
+  }
+
+  /* Individual Sharp-Edged Editorial Card */
+  .voku-card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--voku-card-w-mob);
+    height: var(--voku-card-h-mob);
+    margin: var(--space-0);
+    padding: var(--space-0);
+    border: var(--border-hairline) solid var(--color-cylinder-card-border);
+    border-radius: var(--radius-sharp);
+    background-color: var(--color-cylinder-card-bg);
+    box-shadow: var(--shadow-voku-card);
+    overflow: hidden;
+    cursor: pointer;
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    text-align: left;
+    color: var(--color-white);
+    transition:
+      border-color var(--dur-fast) var(--ease-impact),
+      box-shadow var(--dur-base) var(--ease-impact);
+  }
+
+  @media (min-width: 48rem) {
+    .voku-card {
+      width: var(--voku-card-w);
+      height: var(--voku-card-h);
+    }
+  }
+
+  .voku-card[data-center="true"] {
+    border-color: var(--color-border-dark-strong);
+  }
+
+  .voku-card[data-hovered="true"],
+  .voku-card:focus-visible {
+    border-color: var(--color-red);
+    box-shadow: var(--shadow-voku-card-hover);
+  }
+
+  .voku-card:focus-visible {
+    outline: var(--focus-width) solid var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  /* Razor-Sharp Fight Red Active Perimeter Accent on Hover */
+  .voku-card-rim {
+    position: absolute;
+    inset: var(--space-0);
+    z-index: var(--z-overlay);
+    border: var(--border-bold) solid var(--color-red);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-fast) var(--ease-impact);
+  }
+
+  .voku-card[data-hovered="true"] .voku-card-rim,
+  .voku-card:focus-visible .voku-card-rim {
+    opacity: 1;
+  }
+
+  .voku-card-media {
+    position: absolute;
+    inset: var(--space-0);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+    background-color: var(--color-surface-media);
+  }
+
+  /* Upcoming Reserved Archive Slot Card Surface */
+  .voku-card-upcoming {
+    position: absolute;
+    inset: var(--space-0);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--space-4);
+    background-color: var(--color-cylinder-card-bg);
+    overflow: hidden;
+  }
+
+  .voku-card-upcoming-bg {
+    position: absolute;
+    inset: var(--space-0);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.14;
+    filter: grayscale(1);
+    pointer-events: none;
+  }
+
+  .voku-card-upcoming-frame {
+    position: relative;
+    z-index: var(--z-base);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--space-4);
+    border: var(--border-hairline) dashed var(--color-cylinder-slot-dash);
+    background-color: var(--color-scrim-mid);
+  }
+
+  .voku-card-upcoming-bar {
+    display: block;
+    width: var(--eyebrow-bar-w);
+    height: var(--eyebrow-bar-h);
+    background-color: var(--color-red);
+  }
+
+  .voku-card-upcoming-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .voku-card-upcoming-code {
+    font-family: var(--font-cond);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-eyebrow);
+    color: var(--color-red);
+    text-transform: uppercase;
+  }
+
+  .voku-card-upcoming-title {
+    margin: var(--space-0);
+    font-family: var(--font-display);
+    font-size: var(--text-display-sm);
+    line-height: var(--leading-none);
+    letter-spacing: var(--tracking-display);
+    color: var(--color-white);
+    text-transform: uppercase;
+  }
+
+  .voku-card-upcoming-note {
+    margin: var(--space-0);
+    font-family: var(--font-cond);
+    font-size: var(--text-micro);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-hud);
+    color: var(--color-text-dark-muted);
+    text-transform: uppercase;
+  }
+
+  /* Obsidian Depth-Dimming Veil (Opacity Driven by RAF) */
+  .voku-card-veil {
+    position: absolute;
+    inset: var(--space-0);
+    z-index: var(--z-stage);
+    background-color: var(--color-obsidian);
+    opacity: 0;
+    pointer-events: none;
+    will-change: opacity;
+  }
+
+  /* Card HUD Overlay: Corner Inspect Chip & Bottom Editorial Caption */
+  .voku-card-hud {
+    position: absolute;
+    inset: var(--space-0);
+    z-index: var(--z-hud);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--space-3);
+    pointer-events: none;
+  }
+
+  .voku-card-hud-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .voku-card-code-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-2);
+    background-color: var(--color-hud-glass);
+    border: var(--border-hairline) solid var(--color-border-dark-strong);
+    font-family: var(--font-cond);
+    font-size: var(--text-micro);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-hud);
+    color: var(--color-canvas);
+    text-transform: uppercase;
+    opacity: 0.78;
+    transition:
+      opacity var(--dur-fast) var(--ease-impact),
+      border-color var(--dur-fast) var(--ease-impact);
+  }
+
+  .voku-card[data-center="true"] .voku-card-code-tag,
+  .voku-card[data-hovered="true"] .voku-card-code-tag {
+    opacity: 1;
+  }
+
+  .voku-card[data-hovered="true"] .voku-card-code-tag {
+    border-color: var(--color-red);
+  }
+
+  .voku-card-inspect-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-2);
+    background-color: var(--color-red);
+    color: var(--color-white);
+    font-family: var(--font-cond);
+    font-size: var(--text-micro);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(calc(var(--space-1) * -1));
+    transition:
+      opacity var(--dur-fast) var(--ease-impact),
+      transform var(--dur-fast) var(--ease-impact);
+  }
+
+  .voku-card[data-hovered="true"] .voku-card-inspect-chip,
+  .voku-card:focus-visible .voku-card-inspect-chip {
+    opacity: 1;
+    transform: translateY(var(--space-0));
+  }
+
+  .voku-card-inspect-dot {
+    display: inline-block;
+    width: var(--space-1);
+    height: var(--space-1);
+    border-radius: var(--radius-circle);
+    background-color: var(--color-white);
+    flex-shrink: 0;
+  }
+
+  .voku-card-caption {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    margin: calc(var(--space-3) * -1);
+    margin-top: auto;
+    background: linear-gradient(
+      to top,
+      var(--color-scrim-heavy) 0%,
+      var(--color-cylinder-scrim) 68%,
+      transparent 100%
+    );
+    opacity: 0;
+    transform: translateY(var(--space-2));
+    transition:
+      opacity var(--dur-base) var(--ease-impact),
+      transform var(--dur-base) var(--ease-impact);
+  }
+
+  .voku-card[data-center="true"] .voku-card-caption,
+  .voku-card[data-hovered="true"] .voku-card-caption,
+  .voku-card:focus-visible .voku-card-caption {
+    opacity: 1;
+    transform: translateY(var(--space-0));
+  }
+
+  .voku-card-discipline {
+    font-family: var(--font-cond);
+    font-size: var(--text-micro);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-eyebrow);
+    color: var(--color-red);
+    text-transform: uppercase;
+  }
+
+  .voku-card-title {
+    font-family: var(--font-cond);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-cond);
+    line-height: var(--leading-tight);
+    color: var(--color-white);
+    text-transform: uppercase;
+  }
+
+  /* Minimalist Centered Voku-Style Bottom Controls Rail */
+  .voku-controls-bar {
+    width: 100%;
+    background-color: var(--color-obsidian-deep);
+    border-top: var(--border-hairline) solid var(--color-border-dark);
+  }
+
+  .voku-controls-inner {
+    margin-inline: auto;
+    max-width: var(--container-wide);
+    padding: var(--space-5) var(--gutter-mobile) var(--space-6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 48rem) {
+    .voku-controls-inner {
+      padding: var(--space-6) var(--gutter) var(--space-7);
+    }
+  }
+
+  .voku-controls-primary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+  }
+
+  .voku-ctrl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--color-surface-card);
+    border: var(--border-hairline) solid var(--color-border-dark-strong);
+    border-radius: var(--radius-sharp);
+    color: var(--color-canvas);
+    font-family: var(--font-cond);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-hud);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-impact),
+      border-color var(--dur-fast) var(--ease-impact),
+      color var(--dur-fast) var(--ease-impact);
+  }
+
+  .voku-ctrl-btn:hover {
+    background-color: var(--color-ink);
+    border-color: var(--color-red);
+    color: var(--color-white);
+  }
+
+  .voku-ctrl-btn[data-active="true"] {
+    background-color: var(--color-tape-guts-surface-live);
+    border-color: var(--color-red);
+    color: var(--color-white);
+  }
+
+  .voku-ctrl-icon {
+    width: var(--space-4);
+    height: var(--space-4);
+    flex-shrink: 0;
+  }
+
+  .voku-index-readout {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-1);
+    padding-inline: var(--space-3);
+    font-family: var(--font-cond);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-hud);
+    color: var(--color-text-dark-muted);
+  }
+
+  .voku-index-current {
+    font-family: var(--font-display);
+    font-size: var(--text-body-lg);
+    font-weight: var(--weight-regular);
+    color: var(--color-white);
+  }
+
+  .voku-index-sep {
+    color: var(--color-red);
+  }
+
+  /* Minimalist Voku-Style Index & Artifact Switcher Strip */
+  .voku-pill-rail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    max-width: 100%;
+  }
+
+  .voku-pill-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-3);
+    background-color: transparent;
+    border: var(--border-hairline) solid transparent;
+    border-bottom-color: var(--color-border-dark);
+    color: var(--color-text-dark-muted);
+    font-family: var(--font-cond);
+    font-size: var(--text-micro);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-hud);
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      color var(--dur-fast) var(--ease-impact),
+      border-color var(--dur-fast) var(--ease-impact),
+      background-color var(--dur-fast) var(--ease-impact);
+  }
+
+  .voku-pill-btn:hover {
+    color: var(--color-canvas);
+    border-bottom-color: var(--color-border-dark-strong);
+  }
+
+  .voku-pill-btn[data-active="true"] {
+    color: var(--color-white);
+    border-bottom: var(--border-bold) solid var(--color-red);
+    background-color: var(--color-surface-card);
+  }
+
+  .voku-pill-type-dot {
+    display: inline-block;
+    width: var(--space-1);
+    height: var(--space-1);
+    border-radius: var(--radius-circle);
+    background-color: var(--color-red);
+    flex-shrink: 0;
+  }
+
+  /* ------------------------------------------------------------------------
+     INTRO CINEMATIC PRELOADER OVERLAY (BEFORE "ENTER THE ARENA")
+     ------------------------------------------------------------------------ */
+  .intro-preloader-screen {
+    position: fixed;
+    inset: var(--space-0);
+    z-index: var(--z-lightbox);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-obsidian);
+    background-image:
+      linear-gradient(
+        to right,
+        var(--color-grid-line) var(--border-hairline),
+        transparent var(--border-hairline)
+      ),
+      linear-gradient(
+        to bottom,
+        var(--color-grid-line) var(--border-hairline),
+        transparent var(--border-hairline)
+      );
+    background-size: var(--hero-grid-size) var(--hero-grid-size);
+    background-position: center;
+    padding: var(--gutter);
+    will-change: transform, opacity;
+  }
+
+  .intro-preloader-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-5);
+    width: 100%;
+    max-width: var(--container);
+    text-align: center;
+  }
+
+  .intro-loader-logo {
+    width: var(--hero-logo-w);
+    height: auto;
+    display: block;
+    filter: none;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .intro-loader-status {
+    margin: var(--space-0);
+    min-height: var(--space-4);
+    font-family: var(--font-cond);
+    font-size: var(--text-micro);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-eyebrow);
+    line-height: var(--leading-tight);
+    text-transform: uppercase;
+    color: var(--color-text-dark-secondary);
+  }
+
+  .intro-loader-track {
+    position: relative;
+    width: var(--intro-loader-bar-w);
+    height: var(--intro-loader-bar-h);
+    background-color: var(--color-intro-loader-track);
+    border-radius: var(--radius-sharp);
+  }
+
+  .intro-loader-fill {
+    position: absolute;
+    inset: var(--space-0);
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-red);
+    box-shadow: var(--shadow-intro-loader-bar);
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+  }
+
+  .intro-loader-pct {
+    font-family: var(--font-cond);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-hud);
+    line-height: var(--leading-none);
+    color: var(--color-canvas);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .voku-live-dot {
+      animation: none !important;
+    }
+
+    .voku-card {
+      transition: none !important;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   PART C — HIGH-SPECIFICITY UNLAYERED MAPLIBRE DARK ATTRIBUTION OVERRIDES
+   (Lives outside @layer components so it always beats unlayered maplibre-gl.css)
+   -------------------------------------------------------------------------- */
+.map-section .map-stage-frame .maplibregl-canvas {
+  outline: none;
+}
+
+.map-section .map-stage-frame .maplibregl-canvas:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(var(--focus-offset) * -1);
+}
+
+.map-section .map-stage-frame .maplibregl-ctrl-bottom-right {
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: var(--z-hud);
+}
+
+.map-section .map-stage-frame .maplibregl-ctrl.maplibregl-ctrl-attrib {
+  margin: var(--space-0);
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--color-map-hud-bg);
+  backdrop-filter: blur(var(--blur-hud));
+  -webkit-backdrop-filter: blur(var(--blur-hud));
+  color: var(--color-text-dark-muted);
+  border: var(--border-hairline) solid var(--color-border-dark-strong);
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-cond);
+  font-size: var(--text-micro);
+  letter-spacing: var(--tracking-cond);
+  line-height: var(--leading-tight);
+  box-shadow: none;
+}
+
+.map-section .map-stage-frame .maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact {
+  min-height: var(--space-5);
+  padding: var(--space-0);
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--color-map-hud-bg);
+  border-radius: var(--radius-sharp);
+}
+
+.map-section .map-stage-frame .maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact-show {
+  padding: var(--space-1) var(--space-2);
+  gap: var(--space-2);
+  background-color: var(--color-map-hud-bg);
+}
+
+.map-section .map-stage-frame .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button {
+  width: var(--space-5);
+  height: var(--space-5);
+  border: var(--space-0);
+  border-radius: var(--radius-sharp);
+  background-color: transparent;
+  color: var(--color-canvas);
+  filter: invert(0.86);
+  opacity: 0.85;
+  cursor: pointer;
+  transition: opacity var(--dur-map-ctrl) var(--ease-impact);
+}
+
+.map-section .map-stage-frame .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button:hover,
+.map-section .map-stage-frame .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button:focus-visible {
+  background-color: transparent;
+  opacity: 1;
+}
+
+.map-section .map-stage-frame .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-inner {
+  padding-inline: var(--space-1);
+  color: var(--color-text-dark-muted);
+  background-color: transparent;
+}
+
+.map-section .map-stage-frame .maplibregl-ctrl-attrib a {
+  color: var(--color-text-dark-secondary);
+  text-decoration: none;
+  transition: color var(--dur-map-ctrl) var(--ease-impact);
+}
+
+.map-section .map-stage-frame .maplibregl-ctrl-attrib a:hover {
+  color: var(--color-white);
+  text-decoration: underline;
+}
+
+/* Prevent MapLibre GL v6 inline marker opacity from revealing Champa Gali / Saket Metro pins during New Delhi overview */
+.map-section .map-club-marker[data-visible="false"],
+.map-section .map-landmark-marker[data-visible="false"] {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.map-section .map-club-marker[data-visible="false"] > *,
+.map-section .map-landmark-marker[data-visible="false"] > * {
+  opacity: 0 !important;
+}

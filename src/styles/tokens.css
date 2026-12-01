@@ -1,0 +1,757 @@
+/* ==========================================================================
+   GUTS FIGHT CLUB — DESIGN TOKENS (Single Source of Truth)
+   Theme: GTA 6 x UFC Minimalist Editorial
+   Rule: Zero raw hex, px, or ms values outside this file.
+   ========================================================================== */
+
+:root {
+  /* ---- Core Brand Palette -------------------------------------------- */
+  --color-obsidian:        #0B0B0D;
+  --color-obsidian-deep:   #070709;
+  --color-surface-card:    #121214;
+  --color-surface-media:   #141416;
+  --color-ink:             #17171A;
+  --color-red:             #E02B20;
+  --color-red-dark:        #B31E15;
+  --color-canvas:          #F0EBE0;
+  --color-canvas-tint:     #FBF9F3;
+  --color-canvas-muted:    #DDD6C6;
+  --color-white:           #FFFFFF;
+  --color-grey:            #8C8A84;
+  --color-amber:           #F5A623;
+
+  /* ---- Borders & Hairlines ------------------------------------------- */
+  --color-border-dark:        #232326;
+  --color-border-dark-strong: #343438;
+  --color-border-light:       #CFC8B6;
+  --color-border-light-strong:#0B0B0D;
+
+  /* ---- Text Tones (Dark & Light Surfaces) ---------------------------- */
+  --color-text-dark-primary:   #FFFFFF;
+  --color-text-dark-body:      #D9D5CB;
+  --color-text-dark-secondary: #B7B3A9;
+  --color-text-dark-muted:     #8C8A84;
+
+  --color-text-light-primary:  #17171A;
+  --color-text-light-body:     #4C4A44;
+  --color-text-light-muted:    #6B675C;
+  --color-text-light-faint:    #8A8578;
+
+  /* ---- Translucent Surfaces & HUD Overlays --------------------------- */
+  --color-topbar-bg:           rgba(11, 11, 13, 0.94);
+  --color-hud-glass:           rgba(11, 11, 13, 0.84);
+  --color-watermark:           rgba(240, 235, 224, 0.09);
+  --color-watermark-stroke:    rgba(240, 235, 224, 0.24);
+  --color-watermark-red:       rgba(224, 43, 32, 0.16);
+  --color-watermark-red-stroke:rgba(224, 43, 32, 0.52);
+  --color-grid-line:           rgba(240, 235, 224, 0.055);
+  --color-red-glow:            rgba(224, 43, 32, 0.28);
+  --color-red-glow-strong:     rgba(224, 43, 32, 0.48);
+  --color-amber-glow:          rgba(245, 166, 35, 0.14);
+  --color-red-rim:             rgba(224, 43, 32, 0.85);
+  --color-scrim-heavy:         rgba(11, 11, 13, 0.92);
+  --color-scrim-mid:           rgba(11, 11, 13, 0.65);
+  --color-scrim-soft:          rgba(11, 11, 13, 0.25);
+
+  /* ---- Semantic Role Aliases (Default: Dark Obsidian Stage) ---------- */
+  --bg:                var(--color-obsidian);
+  --bg-elevated:       var(--color-ink);
+  --surface:           var(--color-surface-card);
+  --surface-media:     var(--color-surface-media);
+  --border:            var(--color-border-dark);
+  --border-strong:     var(--color-border-dark-strong);
+  --text:              var(--color-text-dark-primary);
+  --text-body:         var(--color-text-dark-body);
+  --text-secondary:    var(--color-text-dark-secondary);
+  --text-muted:        var(--color-text-dark-muted);
+  --accent:            var(--color-red);
+  --accent-hover:      var(--color-red-dark);
+  --accent-text:       var(--color-red);
+  --accent-contrast:   var(--color-white);
+  --hud-amber:         var(--color-amber);
+  --focus-ring:        var(--color-red);
+
+  /* ---- Legacy Shorthand Aliases (gutsfightclub.com compatibility) ---- */
+  --black:     var(--color-obsidian);
+  --ink:       var(--color-ink);
+  --red:       var(--color-red);
+  --red-dark:  var(--color-red-dark);
+  --canvas:    var(--color-canvas);
+  --white:     var(--color-white);
+  --grey:      var(--color-grey);
+
+  /* ---- Typography Families ------------------------------------------- */
+  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-cond:    'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body:    'Barlow', system-ui, -apple-system, sans-serif;
+  --display:      var(--font-display);
+  --cond:         var(--font-cond);
+  --body:         var(--font-body);
+
+  /* ---- Fluid Type Scale ---------------------------------------------- */
+  --text-watermark:  clamp(5.5rem, 16vw, 15rem);     /* 88px -> 240px  hero stage watermark */
+  --text-tagline-bg: clamp(4.25rem, 13vw, 12.5rem);  /* 68px -> 200px  hero NO GUTS / NO GLORY backdrop */
+  --text-display-xl: clamp(3.5rem, 8.6vw, 6.5rem);   /* 56px -> 104px  "ON US." / fight clock */
+  --text-display-lg: clamp(2.75rem, 7.4vw, 6rem);    /* 44px -> 96px   hero monumental display */
+  --text-hero-h1:    clamp(2.125rem, 3.8vw, 3.625rem);/* 34px -> 58px  above-the-fold hero editorial h1 */
+  --text-display-md: clamp(2rem, 4.6vw, 3.25rem);    /* 32px -> 52px   section h2 */
+  --text-stamp:      clamp(1.75rem, 3.6vw, 2.75rem); /* 28px -> 44px   Section 2 DECISION: UNANIMOUS stamp */
+  --text-display-sm: clamp(1.375rem, 2.2vw, 1.75rem);/* 22px -> 28px   card / timeline h3 */
+  --text-lead:       clamp(1.0625rem, 1.5vw, 1.1875rem); /* 17px -> 19px hero subcopy */
+  --text-body-lg:    1.125rem;   /* 18px */
+  --text-body:       1rem;       /* 16px */
+  --text-sm:         0.875rem;   /* 14px */
+  --text-eyebrow:    0.8125rem;  /* 13px */
+  --text-xs:         0.75rem;    /* 12px */
+  --text-micro:      0.6875rem;  /* 11px HUD coordinates & telemetry */
+  --text-logo:       1.375rem;   /* 22px wordmark */
+
+  /* ---- Line Heights -------------------------------------------------- */
+  --leading-tagline: 0.88;
+  --leading-none:    0.9;
+  --leading-display: 0.96;
+  --leading-tight:   1.12;
+  --leading-snug:    1.3;
+  --leading-body:    1.55;
+
+  /* ---- Optical Tracking ---------------------------------------------- */
+  --tracking-watermark: -0.02em;
+  --tracking-display:    0.01em;
+  --tracking-logo:       0.04em;
+  --tracking-body:       0em;
+  --tracking-cond:       0.06em;
+  --tracking-hud:        0.14em;
+  --tracking-eyebrow:    0.22em;
+
+  /* ---- Font Weights -------------------------------------------------- */
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  /* ---- Spacing Rhythm (4px / 8px Base) ------------------------------- */
+  --space-0:   0rem;      /*   0px */
+  --space-1:   0.25rem;   /*   4px */
+  --space-2:   0.5rem;    /*   8px */
+  --space-3:   0.75rem;   /*  12px */
+  --space-4:   1rem;      /*  16px */
+  --space-5:   1.5rem;    /*  24px */
+  --space-6:   2rem;      /*  32px */
+  --space-7:   3rem;      /*  48px */
+  --space-8:   4rem;      /*  64px */
+  --space-9:   5.25rem;   /*  84px  desktop section vertical pad */
+  --space-10:  6rem;      /*  96px */
+  --space-12:  8rem;      /* 128px */
+  --space-16: 12rem;      /* 192px */
+
+  /* ---- Layout Dimensions --------------------------------------------- */
+  --container:          68.75rem;  /* 1100px standard editorial wrap */
+  --container-wide:     85rem;     /* 1360px hero / arena / turntable stage */
+  --measure:            62ch;
+  --gutter:             var(--space-5);
+  --gutter-mobile:      var(--space-4);
+  --topbar-height:      4rem;      /* 64px */
+  --sticky-cta-height:  3.25rem;   /* 52px mobile sticky CTA */
+  --eyebrow-bar-w:      1.625rem;  /* 26px */
+  --eyebrow-bar-h:      0.1875rem; /* 3px */
+  --section-pad-y:      clamp(5.5rem, 8vw, 7rem); /* 88px - 112px generous section breathing room */
+  --section-pad-y-mob:  4.5rem;   /* 72px */
+
+  /* ---- Hero Stage & HUD Dimensions ----------------------------------- */
+  --hero-grid-size:       4rem;      /* 64px architectural backdrop grid */
+  --hero-fighter-max-w:   23.5rem;   /* 376px balanced equal fighter cap */
+  --hero-fighter-max-vh:  38svh;     /* 38svh width -> 45.6svh height; 100% above fold on 1366x768 & 1440x900 */
+  --hud-bracket-size:     1rem;      /* 16px corner targeting brackets */
+  --hud-nameplate-w:      clamp(11rem, 18vw, 15rem); /* identical locked width for both nameplates */
+  --hud-nameplate-title:  clamp(1rem, 1.4vw, 1.375rem); /* single-line coach/fighter title */
+  --hero-strike-height:   0.25rem;   /* Fight Red strike-through bar */
+  --hero-scrim-height:    5rem;      /* 80px bottom floor blend scrim */
+  --topbar-logo-h:        2.5rem;    /* 40px topbar official logo height */
+  --hero-logo-w:          clamp(13rem, 22vw, 22rem); /* center hero emblem width */
+  --spotlight-beam-w:     clamp(14rem, 28vw, 26rem); /* volumetric overhead cone width */
+  --spot-lamp-w:          8rem;      /* 128px overhead fixture glare */
+  --spot-lamp-h:          2rem;      /* 32px overhead fixture glare */
+  --perspective-flip:     720px;     /* 3D perspective for hero word flip */
+
+  /* ---- Sharp Geometry & Borders -------------------------------------- */
+  --radius-none:        0px;
+  --radius-sharp:       0px;
+  --radius-circle:      50%;       /* strictly timeline dots & review avatars */
+  --border-hairline:    1px;
+  --border-bold:        2px;
+  --border-accent:      3px;
+  --stripe-height:      10px;
+  --stripe-height-card: 8px;
+  --stripe-band:        14px;
+  --stripe-period:      28px;
+  --clip-cta:           polygon(0 0, 100% 0, 96% 100%, 0 100%);
+  --clip-hud-cut:       polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  --clip-portal-start:  inset(14% 16% 14% 16%);
+  --clip-portal-end:    inset(0% 0% 0% 0%);
+
+  /* ---- Tunnel Dive Transition Tokens --------------------------------- */
+  --tunnel-portal-scale-start: 0.84;
+  --tunnel-return-bar-h:       2px;      /* razor-thin Fight Red return resistance bar */
+  --reticle-tick-w:            2.5rem;   /* 40px minimal crosshair tick */
+  --reticle-bracket-offset:    0.75rem;  /* 12px reticle corner inset */
+  --color-portal-glow:         rgba(224, 43, 32, 0.14);
+  --shadow-portal-frame:       inset 0 0 18px rgba(224, 43, 32, 0.18);
+  --shadow-return-bar:         0 0 14px rgba(224, 43, 32, 0.65);
+
+  /* ---- Section 2: Tale of the Tape Tokens ---------------------------- */
+  --color-tape-gym-bg:            #111113; /* Sterile desaturated Regular Gym base */
+  --color-tape-gym-surface:       #161618; /* Flat Regular Gym cell surface */
+  --color-tape-gym-surface-hover: #1A1A1D; /* Subtle muted cell hover */
+  --color-tape-gym-border:        #26262A; /* Sterile 1px divider */
+  --color-tape-gym-ink:           #8C8A84; /* WCAG AA 5.45:1 on #111113, 5.25:1 on #161618 */
+  --color-tape-gym-dim:           #6E6C68; /* Inactive ticks & secondary wireframe accents */
+  --color-tape-gym-wire:          #525258; /* Wireframe treadmill stroke */
+  --color-tape-meter-track:       #1E1E22; /* HP bar track background */
+  --color-tape-meter-gym:         #5A5956; /* Draining Regular Gym HP fill */
+  --color-tape-guts-surface:      #101012; /* Live Guts Fight Club cell surface */
+  --color-tape-guts-surface-live: #161112; /* Locked Guts round subtle red-charcoal wash */
+  --color-tape-guts-glow:         rgba(224, 43, 32, 0.18); /* Heavy-bag rim ambient */
+  --color-tape-guts-rim:          rgba(224, 43, 32, 0.55); /* Heavy-bag rim highlight */
+  --color-tape-scanline:          rgba(255, 255, 255, 0.045); /* Confined Regular Gym CRT scanline */
+  --color-tape-stamp-bg:          rgba(224, 43, 32, 0.08); /* DECISION: UNANIMOUS plate wash */
+
+  --opacity-tape-scanline:        0.045;
+  --opacity-tape-gym-settled:     0.72;
+  --tape-scanline-step:           4px;     /* 4px horizontal CCTV scanline pitch */
+
+  --tape-meter-h:                 0.5rem;  /* 8px desktop HP bar height */
+  --tape-meter-h-mob:             0.375rem;/* 6px mobile HP bar height */
+  --tape-meter-bar-h:             4.5rem;  /* 72px sticky dual-meter HUD rail */
+  --tape-meter-pip-w:             0.1875rem;/* 3px meter segment tick */
+
+  --tape-stage-h:                 clamp(22rem, 48vh, 32rem); /* Reality Wipe showcase arena height */
+  --tape-stage-h-mob:             20rem;   /* 320px mobile showcase arena height */
+  --tape-bag-stage-h:             clamp(16rem, 36vh, 24rem); /* 3D heavy bag stage height */
+  --tape-bag-stage-w:             clamp(12rem, 26vw, 20rem); /* 3D heavy bag stage width */
+  --tape-wipe-line-w:             2px;     /* Fight Red vertical Reality Wipe blade */
+  --tape-wipe-handle-size:        2.75rem; /* 44px accessible octagon drag handle */
+  --clip-wipe-handle:             polygon(28% 0%, 72% 0%, 100% 28%, 100% 72%, 72% 100%, 28% 100%, 0% 72%, 0% 28%);
+  --tape-row-min-h:               6.5rem;  /* 104px comparison round row min-height */
+  --tape-jab-offset:              2px;     /* Crisp jab-impact horizontal micro-shake */
+
+  --tape-stamp-rotate:            -3deg;   /* Rubber-ink official verdict stamp tilt */
+  --tape-stamp-border:            3px;     /* Stamp perimeter stroke */
+  --tape-stamp-scale-start:       1.35;    /* Stamp slam entrance scale */
+
+  --shadow-tape-meter-red:        0 0 16px rgba(224, 43, 32, 0.42);
+  --shadow-tape-wipe-handle:      0 0 20px rgba(224, 43, 32, 0.45);
+  --shadow-tape-stamp:            0 0 32px rgba(224, 43, 32, 0.22);
+
+  /* ---- Transition 2 (GTA Aerial Lock-On) & Section 3 (3D Turntable) -- */
+  --color-aerial-grid:              rgba(240, 235, 224, 0.065);
+  --color-aerial-axis:              rgba(240, 235, 224, 0.14);
+  --color-aerial-radar-rim:         #E02B20;
+  --color-aerial-radar-wash:        rgba(224, 43, 32, 0.08);
+  --color-aerial-radar-glow:        rgba(224, 43, 32, 0.36);
+  --color-turntable-disc-bg:        #0E0E11;
+  --color-turntable-spoke:          rgba(240, 235, 224, 0.12);
+  --color-turntable-inner-ring:     rgba(240, 235, 224, 0.08);
+  --color-turntable-card-bg:        #101012;
+  --color-turntable-card-border-idle: #2A2A2E;
+  --color-turntable-card-scrim-top: rgba(11, 11, 13, 0.82);
+  --color-turntable-card-scrim-bottom: rgba(11, 11, 13, 0.92);
+  --color-turntable-telemetry-bg:   rgba(11, 11, 13, 0.90);
+  --color-turntable-locker-backdrop: rgba(7, 7, 9, 0.92);
+
+  --aerial-grid-size:               3.5rem;   /* 56px top-down aerial grid pitch */
+  --aerial-reticle-size:            clamp(16rem, 34vw, 26rem); /* Beat 2 crosshair bracket lock box */
+  --aerial-radar-start-scale:       0.18;     /* Beat 1 radar expansion initial scale */
+  --aerial-radar-rim-w:             2px;      /* Fight Red radar & turntable rim stroke */
+  --aerial-crosshair-tick:          1.25rem;  /* 20px aerial reticle corner bracket arm */
+
+  --turntable-perspective:          1200px;   /* Desktop 3D stage perspective depth */
+  --turntable-perspective-mob:      880px;    /* Mobile 3D stage perspective depth */
+  --turntable-stage-h:              clamp(29rem, 62svh, 40rem); /* Full breathing room so bottom disc arc never clips */
+  --turntable-stage-h-mob:          27rem;    /* 432px mobile orbital arena height */
+  --turntable-disc-diameter:        clamp(23rem, 44vw, 37rem);  /* Cleanly framed circular disc diameter */
+  --turntable-disc-diameter-mob:    18.5rem;  /* 296px mobile turntable disc diameter */
+  --turntable-tilt-start:           0deg;     /* Flat top-down aerial radar angle */
+  --turntable-tilt-x:               65deg;    /* Locked 3D orbital turntable tilt */
+  --turntable-orbit-radius:         clamp(11rem, 21vw, 18.5rem); /* Desktop 3D card orbit radius */
+  --turntable-orbit-radius-mob:     7.5rem;   /* 120px mobile card orbit radius */
+  --turntable-card-w:               clamp(13rem, 18vw, 17rem);  /* Desktop program card width */
+  --turntable-card-h:               clamp(17.5rem, 42svh, 23rem); /* Desktop program card height (portrait) */
+  --turntable-card-w-mob:           12.5rem;  /* 200px mobile program card width */
+  --turntable-card-h-mob:           17rem;    /* 272px mobile program card height */
+  --turntable-card-border-active:   2px;      /* Active front-center Fight Red card border */
+  --turntable-card-idle-opacity:    0.52;     /* Dimmed rear/side monochrome card opacity */
+  --turntable-card-idle-scale:      0.82;     /* Depth-receded rear/side scale floor */
+  --turntable-telemetry-h:          3.25rem;  /* 52px bottom HUD telemetry bar height */
+  --turntable-return-threshold:     420px;    /* Hard-scroll upward return guard cumulative push */
+  --turntable-portal-scale-start:   0.28;     /* Continuous orbital expansion portal start scale */
+  --turntable-portal-tilt-start:    78deg;    /* Continuous orbital expansion portal start tilt */
+
+  /* ---- Full-Screen Sport Dimension & Vertical Burn Tear Tokens ------- */
+  --color-dimension-bg:             #08080A;  /* Dedicated obsidian Sport Dimension backdrop */
+  --color-dimension-panel:          #101013;  /* Crisp progression & chapter control surface */
+  --color-dimension-bar-bg:         rgba(8, 8, 10, 0.92);
+  --dimension-topbar-h:             3.5rem;   /* 56px broadcast header bar */
+  --dimension-return-threshold:     280px;    /* Upward wheel scroll-back exit threshold */
+  --dimension-bracket-size:         1.125rem; /* 18px Fight Red cinema corner brackets */
+  --dimension-scrollbar-w:          6px;      /* Sleek dark mobile/tablet scrollbar width */
+  --text-dimension-title:           clamp(2.25rem, 4.2vw, 3.75rem); /* 36px -> 60px crisp split-stage Anton display */
+  --shadow-dimension-player:        0 0 36px rgba(224, 43, 32, 0.22), 0 24px 64px rgba(0, 0, 0, 0.78);
+  --rank-rail-h:                    2px;      /* Horizontal Fighter Rank Track rail thickness */
+  --rank-node-size:                 0.625rem; /* 10px sharp 0px square rank node */
+  --rank-stat-bar-h:                3px;      /* Thin UFC attribute bar height */
+  --color-rank-node-reached:        rgba(224, 43, 32, 0.28);
+  --shadow-rank-beam:               0 0 12px rgba(224, 43, 32, 0.55);
+  --shadow-rank-node:               0 0 10px rgba(224, 43, 32, 0.52);
+
+  --shadow-aerial-radar:            0 0 28px rgba(224, 43, 32, 0.42), inset 0 0 24px rgba(224, 43, 32, 0.24);
+  --shadow-turntable-disc:          0 0 36px rgba(224, 43, 32, 0.34), inset 0 0 28px rgba(224, 43, 32, 0.16);
+  --shadow-turntable-card-active:   0 0 32px rgba(224, 43, 32, 0.32), 0 18px 44px rgba(0, 0, 0, 0.72);
+
+  /* ---- Transition 3 (3D Octagon Gate) & Section 4 (60-Min Fight Clock) */
+  --color-gate-backdrop:            rgba(7, 7, 9, 0.44); /* Semi-transparent dark veil so 00:00 arena shows clearly through mesh */
+  --color-gate-mesh-wire:           #2F2F37;  /* Industrial matte-black gunmetal steel diamond chain-link wire */
+  --color-gate-mesh-highlight:      rgba(240, 235, 224, 0.22); /* Crisp metallic chain-link edge & crossing gleam */
+  --color-gate-mesh-shadow:         rgba(0, 0, 0, 0.78); /* Deep chain-link shadow drop for 3D depth */
+  --color-gate-post-bg:             #131317;  /* Heavy dark steel padded cage post housing */
+  --color-gate-post-edge:           #2B2B31;  /* Steel structural bevel hairline */
+  --color-gate-post-pad:            #1A1A1F;  /* Vertical padded octagon post core */
+  --color-gate-latch-steel:         #34343B;  /* Brushed-steel center gate latch plate */
+  --color-gate-latch-highlight:     rgba(240, 235, 224, 0.16); /* Brushed-steel chamfer highlight */
+  --color-gate-latch-seam:          #070709;  /* Center leaf split seam */
+  --color-gate-status-locked:       #8C8A84;  /* Locked gate HUD telemetry (5.8:1 AA on Obsidian) */
+
+  --color-clock-stage-bg:           #0B0B0D;  /* Inside-the-cage pure Obsidian arena */
+  --color-clock-hud-bg:             rgba(11, 11, 13, 0.92); /* Top Broadcast HUD rail surface */
+  --color-clock-panel-bg:           #101013;  /* Right Round Briefing architectural panel */
+  --color-clock-chip-bg:            #16161A;  /* Focus & intensity telemetry chip fill */
+  --color-clock-scrubber-idle:      #1A1A1E;  /* Inactive Round Scrubber segment track */
+  --color-clock-scrubber-done:      rgba(240, 235, 224, 0.22); /* Completed round segment progress */
+  --color-ecg-baseline:             rgba(240, 235, 224, 0.14); /* 1px horizontal ECG reference axis */
+  --color-ecg-warmup:               #B7B3A9;  /* RD 01 Warm Up ECG stroke (9.6:1 AAA) */
+  --color-ecg-technique:            #F0EBE0;  /* RD 02 Technique Warm Canvas ECG stroke */
+  --color-ecg-peak:                 #E02B20;  /* RD 03 Pads & Bag Work peak Fight Red ECG stroke */
+  --color-ecg-cooldown:             #F0EBE0;  /* RD 04 Conditioning & Cooldown settled Warm Canvas ECG */
+  --color-clock-payoff-bg:          rgba(224, 43, 32, 0.08); /* Round 4 60:00 ROUND ONE. ON US. plate wash */
+
+  --gate-perspective:               1200px;   /* Pure GPU 3D perspective for hinged octagon gate */
+  --gate-perspective-mob:           820px;    /* Mobile 3D perspective depth */
+  --gate-swing-angle:               82deg;    /* Left (-82deg) & right (+82deg) double-leaf hinge swing */
+  --gate-walk-scale-start:          1;        /* Outside-the-cage initial camera scale */
+  --gate-walk-scale-end:            1.32;     /* Forward camera walk-through scale into cage */
+  --gate-post-w:                    clamp(2.25rem, 4.2vw, 3.75rem); /* 36px -> 60px padded steel cage post width */
+  --gate-post-w-mob:                1.5rem;   /* 24px mobile steel cage post width */
+  --gate-post-trim-w:               3px;      /* Disciplined Fight Red vertical post trim */
+  --gate-rail-h:                    1.75rem;  /* 28px top/bottom horizontal steel cage rail */
+  --gate-mesh-tile:                 3.5rem;   /* 56px diamond chain-link SVG tile pitch */
+  --gate-mesh-stroke:               2px;      /* Diamond chain-link wire stroke width */
+  --gate-latch-w:                   clamp(14rem, 24vw, 19rem); /* Brushed-steel center gate latch width */
+  --gate-latch-h:                   4.5rem;   /* 72px brushed-steel latch housing height */
+  --gate-latch-bolt-w:              2.25rem;  /* 36px retractable steel lock bolt width */
+  --gate-latch-bolt-h:              0.375rem; /* 6px retractable steel lock bolt height */
+  --gate-return-threshold:          420px;    /* Hard-scroll upward return guard at Round 1 to back out */
+
+  --text-clock-readout:             clamp(2.25rem, 4.2vw, 3.5rem); /* 36px -> 56px live Anton tabular clock */
+  --text-clock-round-title:         clamp(1.625rem, 2.5vw, 2.375rem); /* 26px -> 38px 1-line Round Briefing Anton title */
+  --text-clock-payoff:              clamp(1.375rem, 2.2vw, 2rem); /* 22px -> 32px ROUND ONE. ON US. payoff */
+  --clock-hud-h:                    clamp(4.5rem, 10vh, 5.5rem); /* 72px -> 88px Top Broadcast HUD bar height */
+  --clock-ecg-h:                    clamp(1.875rem, 3.8vh, 2.5rem); /* 30px -> 40px live 1-line SVG ECG height */
+  --clock-ecg-stroke:               2px;      /* Live ECG waveform stroke thickness */
+  --clock-scrubber-h:               2.25rem;  /* 36px clickable 4-segment Round Scrubber height */
+  --clock-scrubber-bar-h:           3px;      /* Active round segment Fight Red bottom rail */
+  --clock-stage-min-h:              calc(100svh - var(--topbar-height)); /* Full-viewport cage stage */
+  --clock-split-max-h:              clamp(24rem, 62svh, 36rem); /* Above-the-fold cap for 1366x768 & 1440x900 */
+  --clock-video-col:                1.22fr;   /* ~55% left 16:9 Remotion showcase column */
+  --clock-brief-col:                1fr;      /* ~45% right Round Briefing column */
+  --clock-bracket-size:             1.125rem; /* 18px Fight Red corner targeting brackets */
+  --clock-player-max-w:             47rem;    /* 752px max 16:9 player width so fold never clips */
+  --clock-mobile-breakpoint:        48rem;    /* 768px non-trapping mobile layout threshold */
+
+  --shadow-gate-post:               inset -1px 0 0 rgba(240, 235, 224, 0.08), 0 0 36px rgba(0, 0, 0, 0.85);
+  --shadow-gate-latch:              0 12px 32px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(240, 235, 224, 0.16);
+  --shadow-clock-player:            0 0 32px rgba(224, 43, 32, 0.16), 0 20px 54px rgba(0, 0, 0, 0.72);
+  --shadow-ecg-peak:                drop-shadow(0 0 6px rgba(224, 43, 32, 0.65));
+
+  /* ---- Transition 4 (UFC Replay Pull-Back) & Section 5 (Proof, Reviews & Map) */
+  /* Transition 4 — Cinema Letterbox & Documentary Viewfinder HUD */
+  --color-replay-letterbox:        #050507; /* Pure cinema 2.39:1 matte black bar */
+  --color-replay-vf-line:          rgba(240, 235, 224, 0.24); /* 1px viewfinder crosshair & corner ticks */
+  --color-replay-vf-bg:            rgba(7, 7, 9, 0.72); /* Viewfinder HUD strip backing */
+  --replay-letterbox-h:            clamp(3.25rem, 11svh, 6.25rem); /* 2.39:1 cinema matte bar height (desktop) */
+  --replay-letterbox-h-mob:        clamp(2rem, 7svh, 3.5rem); /* 2.39:1 cinema matte bar height (mobile) */
+  --replay-vf-bracket:             1.25rem; /* 20px documentary viewfinder corner bracket */
+  --replay-rec-dot-size:           0.5rem;  /* 8px live REC indicator dot */
+  --replay-pullback-scale-start:   1.22;    /* Pull-back Z-depth starting camera scale */
+  --replay-pullback-scale-end:     1;       /* Settled darkroom gallery scale */
+  --proof-return-threshold:        420px;   /* Hard-scroll upward return guard to rewind to Round 4 (60:00) */
+
+  /* Part A — 3D Curved Tilted Cylinder Media Gallery & Replay Lightbox */
+  --color-cylinder-vignette:       rgba(5, 5, 7, 0.86); /* Edge depth vignette framing the darkroom */
+  --color-cylinder-card-bg:        #111114; /* Media tile & upcoming client slot surface */
+  --color-cylinder-card-border:    #2A2A2F; /* Idle 1px architectural tile border */
+  --color-cylinder-slot-dash:      #3B3B42; /* Upcoming client slot dashed hairline */
+  --color-cylinder-scrim:          rgba(11, 11, 13, 0.82); /* Bottom caption & badge legibility scrim */
+  --color-lightbox-backdrop:       rgba(5, 5, 7, 0.94); /* UFC Replay Cinema Lightbox full-screen veil */
+  --color-lightbox-frame-bg:       #0D0D10; /* Lightbox cinema frame surface */
+  --color-lightbox-control-bg:     #16161A; /* Slow-mo toggle & control bar surface */
+
+  --text-proof-display:            clamp(4.75rem, 17vw, 15.5rem); /* Giant centered editorial PROOF title */
+  --cylinder-stage-h:              clamp(32rem, 74svh, 46rem); /* Desktop 3D curved cylinder viewport stage */
+  --cylinder-stage-h-mob:          26rem;   /* 416px mobile gallery stage height */
+  --cylinder-perspective:          1400px;  /* Desktop 3D cylindrical curve perspective */
+  --cylinder-perspective-mob:      900px;   /* Mobile 3D perspective */
+  --cylinder-radius:               clamp(22rem, 36vw, 34rem); /* Desktop cylinder arc radius */
+  --cylinder-radius-mob:           14.5rem; /* 232px mobile cylinder radius */
+  --cylinder-tilt-x:               -10deg;  /* Tilted editorial X-axis angle */
+  --cylinder-tilt-z:               -6deg;   /* Diagonal editorial Z-axis tilt */
+  --cylinder-card-w:               clamp(12.5rem, 17vw, 16.5rem); /* Desktop reel tile width */
+  --cylinder-card-h:               clamp(16rem, 23vw, 21.5rem); /* Desktop reel tile height (4:5 portrait) */
+  --cylinder-card-w-mob:           10.5rem; /* 168px mobile reel tile width */
+  --cylinder-card-h-mob:           13.5rem; /* 216px mobile reel tile height */
+  --cylinder-card-border-active:   2px;     /* Hover-to-brake Fight Red rim highlight */
+  --cylinder-card-rear-opacity:    0.34;    /* Depth-receded back-arc tile opacity */
+  --cylinder-rotation-speed:       0.14;    /* Base continuous angular velocity (rad/s) */
+  --lightbox-max-w:                68rem;   /* 1088px cinema replay frame max width */
+  --lightbox-bar-h:                3.25rem; /* 52px cinema replay top/bottom HUD rails */
+
+  --shadow-cylinder-card-hover:    0 0 28px rgba(224, 43, 32, 0.42), 0 18px 44px rgba(0, 0, 0, 0.78);
+  --shadow-lightbox-frame:         0 0 42px rgba(224, 43, 32, 0.18), 0 28px 80px rgba(0, 0, 0, 0.88);
+
+  /* Part B — Stepped Z-Depth 5.0★ Member Reviews Stack (Warm Canvas) */
+  --color-review-card-active:      #FFFFFF; /* Spotlight front review card surface */
+  --color-review-card-step-1:      #FBF9F3; /* ±1 receded review card surface */
+  --color-review-card-step-2:      #EAE3D3; /* ±2 outer wing review card surface */
+  --color-review-highlight-bg:     rgba(179, 30, 21, 0.08); /* Subtle editorial pull-quote highlight tint */
+  --color-review-plaque-bg:        #0B0B0D; /* High-contrast Obsidian 5.0★★★★★ championship plaque */
+
+  --text-review-score:             clamp(2.25rem, 4vw, 3.25rem); /* 5.0 Anton championship rating numeral */
+  --text-review-quote:             clamp(1.0625rem, 1.45vw, 1.25rem); /* Active card editorial quote size */
+  --review-stack-h:                clamp(29rem, 54svh, 33rem); /* Stepped Z-depth review arena height */
+  --review-stack-h-mob:            34.5rem; /* 552px mobile review stack height (prevents long-quote clipping) */
+  --review-card-w:                 clamp(21rem, 38vw, 31rem); /* Spotlight center review card width */
+  --review-card-min-h:             20rem;   /* 320px balanced review card min-height */
+  --review-card-w-mob:             min(90vw, 22rem); /* Mobile active review card width */
+  --review-card-cap-h:             4px;     /* Fight Red top structural cap on active card */
+  --review-avatar-size:            2.75rem; /* 44px circular monogram avatar */
+  --review-step-x-1:               clamp(10.5rem, 19vw, 17.5rem); /* ±1 horizontal stepped offset */
+  --review-step-y-1:               1.25rem; /* ±1 vertical cascade drop */
+  --review-step-scale-1:           0.9;     /* ±1 Z-depth scale factor */
+  --review-step-opacity-1:         1;       /* ±1 solid opaque card (no bleed-through) */
+  --review-step-x-2:               clamp(18.5rem, 33vw, 30.5rem); /* ±2 outer horizontal stepped offset */
+  --review-step-y-2:               2.5rem;  /* ±2 outer vertical cascade drop */
+  --review-step-scale-2:           0.8;     /* ±2 outer Z-depth scale factor */
+  --review-step-opacity-2:         1;       /* ±2 solid opaque outer wing (no bleed-through) */
+  --review-dot-w:                  2rem;    /* 32px sharp 0px index rail bar width */
+  --review-dot-h:                  3px;     /* 3px sharp 0px index rail bar height */
+
+  --shadow-review-active:          0 24px 56px rgba(11, 11, 13, 0.16), 0 4px 12px rgba(11, 11, 13, 0.08);
+  --shadow-review-step:            0 12px 28px rgba(11, 11, 13, 0.09);
+
+  /* Part C — GTA 6 "New Delhi → Champa Gali" 3D Auto-Zoom Map */
+  --color-map-stage-bg:            #09090B; /* Obsidian dark vector map canvas fallback */
+  --color-map-hud-bg:              rgba(11, 11, 13, 0.90); /* Tactical address & controls HUD plate */
+  --color-map-radar-ring:          rgba(224, 43, 32, 0.72); /* Pulsing South Delhi radar perimeter */
+  --color-map-radar-fill:          rgba(224, 43, 32, 0.12); /* Subtle South Delhi radar wash */
+  --color-map-pin-pulse:           rgba(224, 43, 32, 0.45); /* Waypoint radial pulse ring */
+
+  --map-stage-h:                   clamp(29rem, 64svh, 39rem); /* Desktop 3D MapLibre stage height */
+  --map-stage-h-mob:               24rem;   /* 384px mobile map stage height */
+  --map-bracket-size:              1.125rem;/* 18px Fight Red tactical corner brackets */
+  --map-radar-size:                clamp(7.5rem, 14vw, 11rem); /* Pulsing South Delhi overview radar diameter */
+  --map-pin-size:                  1rem;    /* 16px sharp Champa Gali waypoint core */
+  --map-pin-pulse-size:            3.75rem; /* 60px Fight Red waypoint pulse ring */
+  --map-hud-max-w:                 27rem;   /* 432px bottom-left tactical address card max-width */
+
+  --shadow-map-radar:              0 0 28px rgba(224, 43, 32, 0.42), inset 0 0 20px rgba(224, 43, 32, 0.22);
+  --shadow-map-pin:                0 0 24px rgba(224, 43, 32, 0.72);
+
+  /* ---- Upgraded Transition 4 (Active Optical Replay Dive) ------------ */
+  --color-t4-reticle-ring:         rgba(240, 235, 224, 0.32); /* Optical viewfinder outer ring */
+  --color-t4-reticle-lock:         #E02B20; /* Fight Red optical focus lock */
+  --color-t4-shutter-flash:        rgba(240, 235, 224, 0.22); /* Subtle 1-frame documentary shutter pulse */
+  --t4-reticle-size:               clamp(11rem, 22vw, 17.5rem); /* Centered optical reticle diameter */
+  --t4-reticle-stroke:             1.5px;   /* Crisp optical reticle stroke */
+  --t4-crosshair-len:              1.5rem;  /* 24px cardinal crosshair tick length */
+  --t4-flash-opacity:              0.22;    /* Peak camera-shutter flash opacity */
+  --t4-dive-scale-start:           1.28;    /* State-driven camera dive starting scale */
+  --t4-dive-scale-end:             1;       /* Settled darkroom scale */
+  --shadow-t4-reticle-lock:        0 0 24px rgba(224, 43, 32, 0.48);
+
+  /* ---- Upgraded Part C Map (Walking Route & Tactical Controls) ------- */
+  --color-map-route:               #E02B20; /* Saket Metro -> Champa Gali walking route stroke */
+  --color-map-route-glow:          rgba(224, 43, 32, 0.45); /* Route outer tactical halo */
+  --color-map-route-node:          #F0EBE0; /* Saket Metro origin marker core */
+  --color-map-ctrl-bg:             rgba(11, 11, 13, 0.90); /* Sharp 0px map control plate */
+  --color-map-ctrl-bg-hover:       #17171A; /* Control plate active hover */
+  --color-map-ctrl-border:         #343438; /* Tactical control 1px hairline */
+  --map-route-width:               3px;     /* Walking route core line width */
+  --map-route-glow-width:          9px;     /* Walking route halo width */
+  --map-ctrl-size:                 2.5rem;  /* 40px sharp 0px tactical zoom/3D button */
+  --map-ctrl-gap:                  0.375rem;/* 6px control stack spacing */
+  --map-orbit-deg-per-sec:         2.4;     /* Quiet ambient bearing orbit speed */
+  --shadow-map-route:              0 0 16px rgba(224, 43, 32, 0.55);
+
+  /* ---- Section 5 Part A: Voku Stepped Z-Depth Media Conveyor --------- */
+  --voku-stage-h:                  clamp(24rem, 56svh, 34rem); /* Main stepped pyramid conveyor viewport */
+  --voku-stage-h-mob:              22rem;   /* Mobile conveyor stage height */
+  --voku-card-w:                   clamp(14.5rem, 23vw, 21.5rem); /* Center spotlight card width */
+  --voku-card-h:                   clamp(18.5rem, 42svh, 27rem);  /* Center spotlight card height */
+  --voku-card-w-mob:               13.5rem; /* Mobile center card width */
+  --voku-card-h-mob:               17rem;   /* Mobile center card height */
+  --shadow-voku-card:              0 22px 54px rgba(0, 0, 0, 0.78);
+  --shadow-voku-card-hover:        0 26px 64px rgba(0, 0, 0, 0.88), 0 0 28px rgba(224, 43, 32, 0.34);
+
+  /* ---- Intro Preloader Bar (Before "ENTER THE ARENA") ---------------- */
+  --intro-loader-bar-w:            clamp(14rem, 36vw, 22rem); /* Crisp centered preloader track width */
+  --intro-loader-bar-h:            2px;     /* Razor Fight Red loading bar thickness */
+  --color-intro-loader-track:      rgba(240, 235, 224, 0.14); /* Subtle darkroom bar track */
+  --shadow-intro-loader-bar:       0 0 18px rgba(224, 43, 32, 0.72);
+  --dur-intro-loader:              1350ms;  /* Smooth cinematic arena preloader cadence */
+  --dur-intro-loader-exit:         480ms;   /* Preloader dissolve into live UFC arena */
+
+  /* ---- Transition 5: Arena Blackout & Dual Spotlight Curtain --------- */
+  --color-curtain-bg:              #070709; /* Deep Obsidian theatrical arena curtain */
+  --color-curtain-seam:            #E02B20; /* Center vertical Fight Red laser seam */
+  --color-curtain-beam:            rgba(224, 43, 32, 0.24); /* Diagonal arena spotlight cone */
+  --color-curtain-beam-warm:       rgba(240, 235, 224, 0.14); /* Overhead specular spotlight edge */
+  --curtain-seam-w:                2px;     /* Center vertical plasma seam width */
+  --shadow-curtain-seam:           0 0 28px rgba(224, 43, 32, 0.85);
+  --dur-curtain-close:             460ms;   /* Left/right Obsidian shutters meet dead-center */
+  --dur-curtain-hold:              1150ms;  /* Deliberate Main Event spotlight hold so copy lands */
+  --dur-curtain-open:              880ms;   /* Weighty theatrical curtain part unveiling Fight Card */
+
+  /* ---- Transition 5 Option 3: Fight Poster Slam Wipe ----------------- */
+  --color-poster-wipe-bg:          #E02B20; /* Fight Red full-bleed championship poster sheet */
+  --color-poster-wipe-ink:         #0B0B0D; /* Stark Obsidian poster display ink */
+  --color-poster-wipe-rule:        rgba(11, 11, 13, 0.24); /* Poster architectural border hairline */
+  --color-poster-wipe-sub:         #F0EBE0; /* Warm Canvas crisp secondary stamp text */
+  --poster-wipe-border:            2px;     /* Crisp poster frame stroke */
+  --shadow-poster-wipe:            0 -24px 64px rgba(0, 0, 0, 0.72), 0 24px 64px rgba(0, 0, 0, 0.72);
+
+  /* ---- Transition 5 (Main Event Blast-Door Split) -------------------- */
+  --color-blast-door-bg:           #08080A; /* Heavy armored Obsidian blast door leaf */
+  --color-blast-door-panel:        #101013; /* Inner architectural steel recess */
+  --color-blast-door-rib:          rgba(240, 235, 224, 0.06); /* Industrial structural rib hairline */
+  --color-blast-door-edge:         #2B2B31; /* Chamfered steel door lip */
+  --color-blast-seam:              #E02B20; /* Fight Red horizontal laser split seam */
+  --color-blast-seam-core:         #FFFFFF; /* Razor hot center filament */
+  --color-blast-stamp-bg:          rgba(11, 11, 13, 0.94); /* MAIN EVENT title plate backing */
+  --blast-seam-h:                  2px;     /* Horizontal laser seam thickness */
+  --blast-seam-glow-h:             12px;    /* Laser seam atmospheric bloom height */
+  --blast-stamp-border:            2px;     /* Main Event stamp border stroke */
+  --blast-rib-gap:                 3rem;    /* 48px armored rib spacing */
+  --t5-return-threshold:           420px;   /* Hard-scroll upward return guard to Section 5 #location */
+  --shadow-blast-seam:             0 0 22px rgba(224, 43, 32, 0.85), 0 0 48px rgba(224, 43, 32, 0.42);
+  --shadow-blast-stamp:            0 0 36px rgba(224, 43, 32, 0.28), 0 18px 48px rgba(0, 0, 0, 0.82);
+
+  /* ---- Section 6 Part A: "Every Excuse, Answered" FAQ (Warm Canvas) -- */
+  --color-faq-row-hover:           #FBF9F3; /* Crisp elevated canvas wash on hover */
+  --color-faq-row-open:            #FFFFFF; /* Active expanded FAQ row surface */
+  --color-faq-cleared-bg:          rgba(179, 30, 21, 0.09); /* WCAG AA CLEARED badge tint on #F0EBE0 */
+  --color-faq-meter-track:         #DDD6C6; /* Clearance progress rail track */
+  --color-faq-meter-fill:          #B31E15; /* WCAG AA Fight Red Dark fill */
+  --faq-max-w:                     62rem;   /* 992px crisp editorial FAQ column */
+  --faq-row-pad-y:                 1.5rem;  /* 24px desktop row vertical pad */
+  --faq-row-pad-x:                 1.5rem;  /* 24px desktop row horizontal pad */
+  --faq-row-pad-mob:               1rem;    /* 16px mobile row pad */
+  --faq-num-w:                     3.25rem; /* 52px tabular index numeral column */
+  --faq-meter-h:                   0.375rem;/* 6px clearance progress meter height */
+  --faq-status-min-w:              6.75rem; /* 108px PENDING / CLEARED status slot */
+  --shadow-faq-open:               0 16px 38px rgba(11, 11, 13, 0.08);
+
+  /* ---- Section 6 Part B: "YOUR FIGHT CARD" Finale (Obsidian) --------- */
+  --color-fight-card-bg:           #101013; /* Fight Card intake panel surface */
+  --color-fight-card-ticket-bg:    #121216; /* Holographic Bout Ticket base */
+  --color-fight-card-ticket-header:#17171B; /* Live bout ticket top telemetry strip */
+  --color-fight-card-input-bg:     #0D0D10; /* Sharp 0px form field surface */
+  --color-fight-card-input-border: #2C2C32; /* Idle input 1px hairline */
+  --color-fight-card-pill-bg:      #151519; /* Discipline / batch selector idle surface */
+  --color-fight-card-pill-active:  rgba(224, 43, 32, 0.14); /* Active Fight Red selector wash */
+  --color-fight-card-step-track:   #232326; /* 3-step scroll-drawn rail track */
+  --color-fight-card-stamp-bg:     rgba(224, 43, 32, 0.10); /* CHALLENGE ACCEPTED stamp wash */
+  --fight-card-foil-glow:          rgba(224, 43, 32, 0.24); /* Disciplined crimson holographic sheen */
+  --fight-card-foil-sheen:         rgba(240, 235, 224, 0.14); /* Subtle Warm Canvas specular highlight */
+  --fight-card-max-w:              76rem;   /* 1216px 2-column championship arena max-width */
+  --fight-card-ticket-min-h:       27.5rem; /* 440px live 3D bout ticket height */
+  --fight-card-ticket-perspective: 1100px;  /* 3D perspective for pointer ticket tilt */
+  --fight-card-ticket-tilt-max:    7deg;    /* Max subtle 3D tilt angle */
+  --fight-card-input-h:            3.25rem; /* 52px accessible form input height */
+  --fight-card-pill-h:             2.875rem;/* 46px discipline / batch pill height */
+  --fight-card-stamp-rotate:       -5deg;   /* Rubber-ink CHALLENGE ACCEPTED angle */
+  --fight-card-stamp-border:       3px;     /* Official stamp border thickness */
+  --fight-card-barcode-h:          2.5rem;  /* 40px geometric bout ticket barcode strip */
+  --fight-card-step-line-h:        2px;     /* 3-step scroll-drawn Fight Red connector */
+  --shadow-fight-ticket:           0 28px 72px rgba(0, 0, 0, 0.72), 0 0 36px rgba(224, 43, 32, 0.16);
+  --shadow-fight-stamp:            0 0 28px rgba(224, 43, 32, 0.34);
+
+  /* ---- Section 6 Part C: Minimalist Footer & Portal Threshold -------- */
+  --color-footer-bg:               #070709; /* Deep Obsidian minimalist footer */
+  --color-portal-bg:               #09090C; /* Rift ignition threshold floor */
+  --color-portal-bar-track:        #1C1C21; /* Portal charge rail background */
+  --color-portal-bar-fill:         #E02B20; /* Fight Red singularity charge fill */
+  --color-portal-glow:             rgba(224, 43, 32, 0.24); /* Subtle bottom rift horizon glow */
+  --footer-pad-y:                  4rem;    /* 64px desktop footer vertical padding */
+  --footer-pad-y-mob:              3rem;    /* 48px mobile footer vertical padding */
+  --portal-threshold-h:            13.5rem; /* 216px deliberate end-of-page ignition pad */
+  --portal-threshold-h-mob:        11rem;   /* 176px mobile portal threshold height */
+  --portal-charge-threshold:       340px;   /* Deliberate scroll-driven Black Hole gravitational pull */
+  --portal-bar-h:                  3px;     /* Sharp 0px portal charge bar height */
+  --portal-bar-max-w:              24rem;   /* 384px centered charge bar max-width */
+  --shadow-portal-bar:             0 0 18px rgba(224, 43, 32, 0.72);
+
+  /* ---- Transition 6: The Dimensional Rift (WebGL Wormhole Loop) ------ */
+  --color-rift-void:               #070709; /* Deep Obsidian interdimensional void */
+  --color-rift-crimson:            #E02B20; /* Relativistic Fight Red accretion filament */
+  --color-rift-crimson-deep:       #B31E15; /* Deep crimson lensing depth */
+  --color-rift-starlight:          #F0EBE0; /* Warm Canvas velocity starlight streaks */
+  --color-rift-hud-bg:             rgba(7, 7, 9, 0.86); /* Minimal center warp HUD backing */
+  --rift-hud-max-w:                28rem;   /* 448px center rift HUD max-width */
+  --rift-singularity-point:        0.52;    /* Normalized progress firing guts:dimensional-loop-reset */
+  --shadow-rift-hud:               0 0 36px rgba(224, 43, 32, 0.34);
+
+  /* ---- Focus & Elevation --------------------------------------------- */
+  --focus-width:  2px;
+  --focus-offset: 2px;
+  --shadow-topbar:        0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-floating:      0 20px 50px rgba(0, 0, 0, 0.6);
+  --shadow-fight-card:    0 24px 60px rgba(224, 43, 32, 0.12);
+  --shadow-cta-pulse:     0 0 24px rgba(224, 43, 32, 0.45);
+  --shadow-tagline-light: 0 0 40px rgba(240, 235, 224, 0.08);
+  --shadow-tagline-red:   0 0 48px rgba(224, 43, 32, 0.26);
+  --drop-shadow-logo-glow:drop-shadow(0 0 28px rgba(224, 43, 32, 0.55));
+  --blur-topbar:          8px;
+  --blur-hud:             6px;
+  --blur-spot-beam:       34px;
+  --blur-spot-front:      46px;
+  --blur-intro-spot:      38px;
+
+  /* ---- Spotlight & Arena Atmosphere Colors --------------------------- */
+  --color-spot-core:      rgba(255, 253, 248, 0.56);
+  --color-spot-mid:       rgba(255, 244, 228, 0.26);
+  --color-spot-red-fade:  rgba(224, 43, 32, 0.15);
+  --color-spot-front-core:rgba(255, 253, 248, 0.26);
+  --color-spot-front-mid: rgba(255, 245, 230, 0.1);
+  --color-spot-lamp-core: rgba(255, 255, 255, 0.95);
+  --color-spot-lamp-mid:  rgba(255, 245, 228, 0.65);
+  --color-spot-lamp-red:  rgba(224, 43, 32, 0.24);
+  --color-floor-pool-core:rgba(255, 248, 236, 0.32);
+  --color-floor-pool-red: rgba(224, 43, 32, 0.22);
+  --color-intro-spot-core:rgba(255, 252, 246, 0.42);
+  --color-intro-spot-mid: rgba(255, 240, 220, 0.18);
+  --color-intro-spot-red: rgba(224, 43, 32, 0.12);
+  --color-arena-glow-c:   rgba(224, 43, 32, 0.2);
+  --color-arena-glow-s:   rgba(224, 43, 32, 0.14);
+  --color-flash-core:     rgba(255, 255, 255, 1);
+  --color-flash-halo:     rgba(255, 250, 240, 0.72);
+  --color-flash-outer:    rgba(255, 255, 255, 0.16);
+  --color-flash-ray:      rgba(255, 255, 255, 0.9);
+  --color-flash-warm-core:rgba(255, 252, 240, 1);
+  --color-flash-warm-mid: rgba(245, 166, 35, 0.65);
+  --color-flash-warm-red: rgba(224, 43, 32, 0.2);
+
+  /* ---- Z-Index Layers ------------------------------------------------ */
+  --z-base:       1;
+  --z-watermark:  2;
+  --z-stage:      10;
+  --z-hud:        20;
+  --z-overlay:    30;
+  --z-gate-overlay: 35;
+  --z-replay-overlay: 54;
+  --z-topbar:     40;
+  --z-sticky-cta: 45;
+  --z-blast-door: 55;
+  --z-modal:      60;
+  --z-lightbox:   70;
+  --z-burn-curtain: 80;
+  --z-rift:       80;
+
+  /* ---- Motion Durations & Easings ------------------------------------ */
+  --dur-instant:     80ms;
+  --dur-fast:        150ms;
+  --dur-base:        260ms;
+  --dur-slow:        480ms;
+  --dur-reveal:      720ms;
+  --dur-hud:         320ms;
+  --dur-stripe:      1400ms;
+  --dur-intro-sweep: 7000ms;
+  --dur-spot-sway:   8500ms;
+  --dur-ticker:      28000ms;
+  --dur-map-fly:     2600ms; /* GTA 6 New Delhi -> Champa Gali 3D flyTo() tactical dive */
+  --dur-map-smooth-fly: 3200ms; /* Continuous smooth Delhi -> Champa Gali zoom-in trajectory */
+  --dur-map-ctrl:    180ms;  /* Tactical map zoom/3D control hover & press */
+  --dur-tape-jab:    180ms;  /* Comparison round jab-impact micro-shake */
+  --dur-tape-meter:  320ms;  /* Dual HP bar scroll smoothing */
+  --dur-tape-stamp:  380ms;  /* DECISION: UNANIMOUS stamp slam */
+  --dur-tape-wipe:   220ms;  /* Reality Wipe keyboard/snap glide */
+  --dur-tape-treadmill: 2600ms; /* Monotonous wireframe treadmill loop */
+  --dur-aerial-pulse: 420ms; /* Beat 2 GTA tactical zoom lock-on pulse */
+  --dur-aerial-tilt:  680ms; /* Beat 3 radar 0deg -> 65deg turntable tilt */
+  --dur-turntable-orbit: 520ms; /* Orbital turntable card snap & focus glide */
+  --dur-turntable-card:  280ms; /* Card monochrome-to-color & Fight Red rim lock */
+  --dur-turntable-locker: 360ms; /* Program Locker inspect panel transition */
+  --dur-return-guard: 220ms; /* Hard-scroll return resistance bar & pill settle */
+  --dur-rank-beam:    550ms; /* Fighter Rank Track progress beam glide */
+  --dur-rank-swap:    380ms; /* Kinetic milestone badge + focus reveal */
+  --dur-rank-stat:    600ms; /* UFC attribute bar & counter level-up */
+  --dur-gate-latch:   260ms; /* Brushed-steel octagon gate latch unlock & status flip */
+  --dur-gate-swing:   780ms; /* Double-leaf 3D hinged octagon gate swing & walk-in settle */
+  --dur-clock-tick:   320ms; /* Tabular Fight Clock & 4-segment scrubber step */
+  --dur-clock-brief:  380ms; /* Round Briefing panel & telemetry chip swap */
+  --dur-ecg-pulse:    1800ms; /* Live SVG ECG waveform cadence */
+  --dur-replay-letterbox: 420ms; /* 2.39:1 cinema letterbox bars glide in/out */
+  --dur-replay-pullback: 1250ms; /* Transition 4 pure-GPU Z-depth camera pull-back */
+  --dur-replay-dive:  1150ms; /* Upgraded Transition 4 active state-driven optical dive */
+  --dur-t4-shutter:   180ms;  /* Single-frame documentary shutter flash pulse */
+  --dur-t4-reticle:   420ms;  /* Optical viewfinder reticle lock-on */
+  --dur-replay-rec:   1100ms; /* Documentary viewfinder REC indicator pulse */
+  --dur-cylinder-brake: 420ms; /* 3D cylinder hover-to-brake smooth deceleration */
+  --dur-lightbox:     320ms; /* UFC Replay Cinema Lightbox open/close transition */
+  --dur-review-stack: 440ms; /* Stepped Z-depth review card focus cascade */
+  --dur-map-radar:    2200ms; /* South Delhi radar ring & Champa Gali waypoint pulse */
+  --dur-blast-seam:   340ms; /* Transition 5 Fight Red horizontal laser seam ignition */
+  --dur-blast-stamp:  320ms; /* Transition 5 MAIN EVENT stamp slam */
+  --dur-blast-split:  860ms; /* Transition 5 armored blast-door vertical split */
+  --dur-faq-expand:   340ms; /* Section 6 Part A FAQ accordion expand/collapse */
+  --dur-faq-badge:    220ms; /* Section 6 Part A PENDING -> CLEARED status flip */
+  --dur-stamp-slam:   380ms; /* Section 6 Part B CHALLENGE ACCEPTED stamp slam */
+  --dur-ticket-tilt:  180ms; /* Section 6 Part B holographic bout ticket 3D tilt */
+  --dur-step-draw:    720ms; /* Section 6 Part B 3-step scroll-drawn Fight Red path */
+  --dur-poster-sweep-in: 340ms; /* Option 3 Fight Poster upward sweep in */
+  --dur-poster-hold:     260ms; /* Option 3 Fight Poster center slam hold */
+  --dur-poster-peel-out: 560ms; /* Option 3 Fight Poster upward peel reveal */
+  --dur-rift-jump:    1450ms; /* 120fps Horizontal Light-Pinch & Center Portal Emergence */
+  --dur-rift-hud:     260ms; /* Transition 6 center warp HUD fade */
+
+  --ease-impact:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out:      cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out:   cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-replay-pullback: cubic-bezier(0.645, 0.045, 0.355, 1); /* power3.inOut camera pull-back */
+  --ease-map-quart: cubic-bezier(0.76, 0, 0.24, 1); /* Quartic in-out map flight easing */
+  --ease-rift-warp: cubic-bezier(0.77, 0, 0.175, 1); /* Relativistic wormhole warp easing */
+  --ease-hud:      cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-linear:   linear;
+}
+
+/* ---- Warm Canvas Alternating Surface Scope --------------------------- */
+[data-surface="canvas"] {
+  --bg:              var(--color-canvas);
+  --bg-elevated:     var(--color-white);
+  --surface:         var(--color-white);
+  --surface-media:   var(--color-canvas-muted);
+  --border:          var(--color-border-light);
+  --border-strong:   var(--color-border-light-strong);
+  --text:            var(--color-text-light-primary);
+  --text-body:       var(--color-text-light-body);
+  --text-secondary:  var(--color-text-light-muted);
+  --text-muted:      var(--color-text-light-faint);
+  --accent-text:     var(--color-red-dark); /* WCAG AA 5.0:1 on #F0EBE0 */
+}
+
+/* ---- Reduced Motion Guardrail ---------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
