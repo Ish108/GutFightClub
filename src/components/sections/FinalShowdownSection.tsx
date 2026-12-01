@@ -272,8 +272,10 @@ export function FinalShowdownSection() {
           }
           if (crestEl) {
             gsap.set(crestEl, {
-              xPercent: -50,
-              yPercent: -50,
+              x: 0,
+              y: 0,
+              xPercent: 0,
+              yPercent: 0,
               scale: 1.12,
               autoAlpha: 0,
               transformOrigin: "50% 50%",
@@ -730,15 +732,19 @@ export function FinalShowdownSection() {
             tl.fromTo(
               crestEl,
               {
-                xPercent: -50,
-                yPercent: -50,
+                x: 0,
+                y: 0,
+                xPercent: 0,
+                yPercent: 0,
                 scale: 1.12,
                 autoAlpha: 0,
                 transformOrigin: "50% 50%",
               },
               {
-                xPercent: -50,
-                yPercent: -50,
+                x: 0,
+                y: 0,
+                xPercent: 0,
+                yPercent: 0,
                 scale: 1,
                 autoAlpha: 1,
                 duration: 0.24,
@@ -748,8 +754,6 @@ export function FinalShowdownSection() {
             ).to(
               crestEl,
               {
-                xPercent: -50,
-                yPercent: -50,
                 scale: 0.96,
                 autoAlpha: 0,
                 duration: 0.18,

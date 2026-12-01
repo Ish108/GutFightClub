@@ -7908,9 +7908,10 @@
 
   .arena-curtain-crest {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate3d(-50%, -50%, 0) scale(1.12);
+    inset: var(--space-0);
+    margin: auto;
+    width: fit-content;
+    height: fit-content;
     max-width: min(92vw, var(--container));
     display: flex;
     flex-direction: column;
