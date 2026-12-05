@@ -1,6 +1,15 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Phone } from "lucide-react";
 import { SoundToggleButton } from "@/components/layout/SoundToggleButton";
+
+const NAV_LINKS = [
+  { href: "#programs", label: "PROGRAMS" },
+  { href: "#first-class", label: "FIRST CLASS" },
+  { href: "#reviews", label: "REVIEWS" },
+  { href: "#location-map", label: "LOCATION" },
+  { href: "#faq", label: "FAQ" },
+] as const;
 
 export function Topbar() {
   return (
@@ -33,10 +42,12 @@ export function Topbar() {
             className="inline-flex items-center no-underline transition-opacity hover:opacity-90"
             style={{ gap: "var(--space-3)" }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src="/images/brand/logo-dark-hero.png"
               alt="Guts Fight Club — No Guts No Glory"
+              width={140}
+              height={40}
+              priority
               style={{
                 height: "var(--topbar-logo-h)",
                 width: "auto",
@@ -75,6 +86,30 @@ export function Topbar() {
             </span>
           </div>
         </div>
+
+        {/* 1-Click Section Jump Navigation (<= 5 items per Miller's Law) */}
+        <nav
+          aria-label="Section navigation"
+          className="hidden items-center xl:flex"
+          style={{ gap: "var(--space-5)" }}
+        >
+          {NAV_LINKS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="hud-tabular text-[var(--color-text-dark-secondary)] uppercase no-underline transition-colors hover:text-[var(--color-white)]"
+              style={{
+                fontFamily: "var(--font-cond)",
+                fontSize: "var(--text-xs)",
+                fontWeight: "var(--weight-bold)",
+                letterSpacing: "var(--tracking-hud)",
+                transitionDuration: "var(--dur-fast)",
+              }}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
 
         <nav
           aria-label="Primary actions"

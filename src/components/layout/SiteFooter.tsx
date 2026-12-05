@@ -1,6 +1,7 @@
 "use client";
 
 import type { RefObject } from "react";
+import Image from "next/image";
 import { ArrowUpRight, MapPin, Phone, RotateCw } from "lucide-react";
 import { FOOTER_LINKS, GUTS_BRAND_META } from "@/data/faqAndFightCard";
 
@@ -34,10 +35,11 @@ export function SiteFooter({
                 aria-label="Guts Fight Club — Back to Round 01"
                 className="site-footer-logo-link"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={GUTS_BRAND_META.logoDarkSrc}
                   alt="Guts Fight Club — No Guts No Glory"
+                  width={160}
+                  height={46}
                   className="site-footer-logo"
                 />
               </a>

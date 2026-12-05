@@ -730,6 +730,283 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* ------------------------------------------------------------------------
+     COACHES CORNER — EDITORIAL 2-COLUMN REAL CO-FOUNDERS STRIP
+     ------------------------------------------------------------------------ */
+  .coaches-band {
+    position: relative;
+    width: 100%;
+    background-color: var(--color-obsidian-deep);
+    color: var(--color-white);
+    padding-block: var(--section-pad-y-mob);
+    border-bottom: var(--border-hairline) solid var(--color-border-dark);
+    scroll-margin-top: var(--topbar-height);
+  }
+
+  @media (min-width: 48rem) {
+    .coaches-band {
+      padding-block: var(--section-pad-y);
+    }
+  }
+
+  .coaches-inner {
+    width: 100%;
+    max-width: var(--container-wide);
+    margin-inline: auto;
+    padding-inline: var(--gutter-mobile);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+  }
+
+  @media (min-width: 48rem) {
+    .coaches-inner {
+      padding-inline: var(--gutter);
+      gap: var(--space-8);
+    }
+  }
+
+  .coaches-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-bottom: var(--space-5);
+    border-bottom: var(--border-hairline) solid var(--color-border-dark);
+  }
+
+  @media (min-width: 56rem) {
+    .coaches-header {
+      flex-direction: row;
+      align-items: flex-end;
+    }
+  }
+
+  .coaches-header-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .coaches-heading {
+    margin: var(--space-0);
+    font-family: var(--font-display);
+    font-size: var(--text-display-md);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+    color: var(--color-white);
+    text-transform: uppercase;
+  }
+
+  .coaches-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-5);
+    border: var(--border-hairline) solid var(--color-border-dark-strong);
+    background-color: var(--color-surface-card);
+    color: var(--color-white);
+    font-family: var(--font-cond);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-hud);
+    text-transform: uppercase;
+    transition:
+      border-color var(--dur-fast) var(--ease-impact),
+      background-color var(--dur-fast) var(--ease-impact);
+  }
+
+  .coaches-cta:hover {
+    border-color: var(--color-red);
+    background-color: var(--color-obsidian);
+  }
+
+  .coaches-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 56rem) {
+    .coaches-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-7);
+    }
+  }
+
+  .coach-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-obsidian);
+    border: var(--border-hairline) solid var(--color-border-dark-strong);
+    border-top: var(--border-accent) solid var(--color-red);
+    overflow: hidden;
+  }
+
+  .coach-portrait-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background-color: var(--color-surface-media);
+    overflow: hidden;
+  }
+
+  .coach-portrait-img {
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .coach-portrait-scrim {
+    position: absolute;
+    inset: var(--space-0);
+    background: linear-gradient(
+      to top,
+      var(--color-obsidian) 0%,
+      transparent 48%
+    );
+    pointer-events: none;
+  }
+
+  .coach-discipline-badge {
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-4);
+    padding: var(--space-1) var(--space-3);
+    background-color: var(--color-red);
+    color: var(--color-white);
+    font-family: var(--font-cond);
+    font-size: var(--text-micro);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+  }
+
+  .coach-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+  }
+
+  .coach-role {
+    margin: var(--space-0);
+    font-family: var(--font-cond);
+    font-size: var(--text-micro);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-eyebrow);
+    color: var(--color-red);
+    text-transform: uppercase;
+  }
+
+  .coach-name {
+    margin: var(--space-0);
+    font-family: var(--font-display);
+    font-size: var(--text-display-sm);
+    line-height: var(--leading-none);
+    letter-spacing: var(--tracking-display);
+    color: var(--color-white);
+    text-transform: uppercase;
+  }
+
+  .coach-summary {
+    margin: var(--space-0);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    color: var(--color-text-dark-body);
+  }
+
+  .coach-focus-list {
+    margin: var(--space-2) var(--space-0) var(--space-0) var(--space-0);
+    padding: var(--space-0);
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .coach-focus-item {
+    padding: var(--space-1) var(--space-3);
+    border: var(--border-hairline) solid var(--color-border-dark-strong);
+    background-color: var(--color-surface-card);
+    font-family: var(--font-cond);
+    font-size: var(--text-micro);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-hud);
+    color: var(--color-canvas);
+    text-transform: uppercase;
+  }
+
+  .coaches-schedule-note {
+    margin: var(--space-0);
+    padding-top: var(--space-4);
+    border-top: var(--border-hairline) solid var(--color-border-dark);
+    font-family: var(--font-cond);
+    font-size: var(--text-micro);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-eyebrow);
+    color: var(--color-text-dark-muted);
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  /* ------------------------------------------------------------------------
+     MOBILE STICKY CONVERSION BAR (< 48rem)
+     ------------------------------------------------------------------------ */
+  .mobile-sticky-bar {
+    position: fixed;
+    left: var(--space-0);
+    right: var(--space-0);
+    bottom: var(--space-0);
+    z-index: var(--z-topbar);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-2);
+    padding: var(--space-3) var(--gutter-mobile);
+    background-color: var(--color-topbar-bg);
+    backdrop-filter: blur(var(--blur-topbar));
+    -webkit-backdrop-filter: blur(var(--blur-topbar));
+    border-top: var(--border-hairline) solid var(--color-border-dark-strong);
+    box-shadow: var(--shadow-topbar);
+    transform: translateY(100%);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform var(--dur-base) var(--ease-impact),
+      opacity var(--dur-base) var(--ease-impact);
+  }
+
+  .mobile-sticky-bar[data-visible="true"] {
+    transform: translateY(var(--space-0));
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mobile-sticky-call {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--color-surface-card);
+    border: var(--border-hairline) solid var(--color-border-dark-strong);
+    color: var(--color-white);
+    font-family: var(--font-cond);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-hud);
+    text-transform: uppercase;
+  }
+
+  .mobile-sticky-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-xs);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .voku-live-dot {
       animation: none !important;

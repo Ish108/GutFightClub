@@ -1,4 +1,5 @@
 import { Topbar } from "@/components/layout/Topbar";
+import { MobileStickyBar } from "@/components/layout/MobileStickyBar";
 import { WalkoutIntro } from "@/components/hero/WalkoutIntro";
 import { DimensionalRiftOverlay } from "@/components/transitions/DimensionalRiftOverlay";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -54,6 +55,8 @@ export default function HomePage() {
 
         <FinalShowdownSection />
       </main>
+
+      <MobileStickyBar />
     </>
   );
 }

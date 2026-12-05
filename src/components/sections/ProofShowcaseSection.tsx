@@ -2,13 +2,22 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CylinderMediaGallery } from "@/components/proof/CylinderMediaGallery";
+import { CoachesStrip } from "@/components/sections/CoachesStrip";
 import { ReviewsStackSection } from "@/components/proof/ReviewsStackSection";
-import { ChampaGaliMapSection } from "@/components/proof/ChampaGaliMapSection";
 import { ExcuseEliminatorFaq } from "@/components/trial/ExcuseEliminatorFaq";
 import { playSound } from "@/lib/soundManager";
+
+const ChampaGaliMapSection = dynamic(
+  () =>
+    import("@/components/proof/ChampaGaliMapSection").then(
+      (mod) => mod.ChampaGaliMapSection
+    ),
+  { ssr: false }
+);
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -1113,6 +1122,9 @@ export function ProofShowcaseSection() {
       <div ref={partAStageRef} className="proof-part-a-stage">
         <CylinderMediaGallery isExternalPause={isTransitioning} />
       </div>
+
+      {/* COACHES CORNER — Real Co-Founders & Coaching Promise (Obsidian) */}
+      <CoachesStrip />
 
       {/* PART B — Stepped Z-Depth 5.0★ Member Reviews Stack (Warm Canvas) */}
       <ReviewsStackSection />

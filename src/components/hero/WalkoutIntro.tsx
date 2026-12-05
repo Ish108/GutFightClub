@@ -268,14 +268,38 @@ export function WalkoutIntro() {
     };
   }, [isDone]);
 
-  // Preload core arena SFX while the intro loader runs so ENTER THE ARENA fires with 0ms lag
+  // Preload core arena SFX + auto-skip intro for repeat session visits or ?direct=1 ad links
   useEffect(() => {
     preloadCoreSounds();
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const isDirect = params.get("direct") === "1" || window.location.hash.length > 1;
+      const alreadyEntered = window.sessionStorage.getItem("guts_arena_entered") === "1";
+      if (isDirect || alreadyEntered) {
+        window.dispatchEvent(new CustomEvent("guts:arena-entered"));
+        setPhase("done");
+      }
+    } catch {
+      // Ignore storage restrictions
+    }
   }, []);
 
   // Continuous delta-clamped preloader (immune to initial hydration/shader stalls — never skips 0% -> 100%!)
   useEffect(() => {
     if (phase !== "loading") return;
+
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const isDirect = params.get("direct") === "1" || window.location.hash.length > 1;
+      const alreadyEntered = window.sessionStorage.getItem("guts_arena_entered") === "1";
+      if (isDirect || alreadyEntered) {
+        window.dispatchEvent(new CustomEvent("guts:arena-entered"));
+        setPhase("done");
+        return;
+      }
+    } catch {
+      // Ignore storage restrictions
+    }
 
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -568,8 +592,25 @@ export function WalkoutIntro() {
   }, [isDone]);
 
   // Click "ENTER THE ARENA" or press Enter -> Center-Out Burning Page Dissolve
+  const handleSkipIntro = useCallback(() => {
+    try {
+      window.sessionStorage.setItem("guts_arena_entered", "1");
+    } catch {
+      // ignore
+    }
+    unlockAudio();
+    window.dispatchEvent(new CustomEvent("guts:arena-entered"));
+    setPhase("done");
+  }, []);
+
   const handleEnterArena = useCallback(() => {
     if (phase !== "ready") return;
+
+    try {
+      window.sessionStorage.setItem("guts_arena_entered", "1");
+    } catch {
+      // ignore
+    }
 
     // Unlock Web Audio on this user gesture and trigger Sound 1 (Ring Bell + Crowd Roar) at 0ms
     unlockAudio();
@@ -742,10 +783,20 @@ export function WalkoutIntro() {
         className={`relative flex h-full w-full flex-col items-center justify-between px-[var(--gutter)] py-[var(--space-7)] text-center opacity-0 invisible${isLoading ? " pointer-events-none" : ""}`}
         style={{ zIndex: "var(--z-overlay)" }}
       >
-        {/* Top Main Event Broadcast Telemetry */}
-        <div className="hud-tabular inline-flex items-center gap-[var(--space-3)] border border-[var(--border-strong)] bg-[var(--color-hud-glass)] px-[var(--space-4)] py-[var(--space-2)] font-[family-name:var(--font-cond)] text-[length:var(--text-micro)] font-[var(--weight-bold)] uppercase tracking-[var(--tracking-eyebrow)] text-[var(--color-white)]">
-          <span className="live-dot inline-block h-[var(--space-2)] w-[var(--space-2)]" aria-hidden="true" />
-          <span>MAIN EVENT · CHAMPA GALI, NEW DELHI</span>
+        {/* Top Main Event Broadcast Telemetry + Unobtrusive Skip Control */}
+        <div className="relative flex w-full items-center justify-center">
+          <div className="hud-tabular inline-flex items-center gap-[var(--space-3)] border border-[var(--border-strong)] bg-[var(--color-hud-glass)] px-[var(--space-4)] py-[var(--space-2)] font-[family-name:var(--font-cond)] text-[length:var(--text-micro)] font-[var(--weight-bold)] uppercase tracking-[var(--tracking-eyebrow)] text-[var(--color-white)]">
+            <span className="live-dot inline-block h-[var(--space-2)] w-[var(--space-2)]" aria-hidden="true" />
+            <span>MAIN EVENT · CHAMPA GALI, NEW DELHI</span>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleSkipIntro}
+            className="hud-tabular absolute right-0 cursor-pointer border border-[var(--color-border-dark-strong)] bg-[var(--color-hud-glass)] px-[var(--space-3)] py-[var(--space-2)] font-[family-name:var(--font-cond)] text-[length:var(--text-micro)] font-[var(--weight-bold)] uppercase tracking-[var(--tracking-hud)] text-[var(--color-text-dark-secondary)] transition-colors hover:border-[var(--color-red)] hover:text-[var(--color-white)]"
+          >
+            SKIP →
+          </button>
         </div>
 
         {/* Center Octagon Crest + Enter The Arena CTA (soft local scrim keeps crowd vibrant around it) */}

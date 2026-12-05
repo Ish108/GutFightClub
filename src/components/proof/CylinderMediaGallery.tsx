@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import {
   PROOF_MEDIA_ITEMS,
@@ -637,12 +638,11 @@ export function CylinderMediaGallery({
                     aria-hidden="true"
                   />
                 ) : item.type === "photo" ? (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img
+                  <Image
                     src={item.posterSrc}
                     alt={item.alt}
-                    loading="lazy"
-                    decoding="async"
+                    fill
+                    sizes="(max-width: 768px) 78vw, 420px"
                     draggable={false}
                     className="voku-card-media"
                   />

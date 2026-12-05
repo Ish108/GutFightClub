@@ -49,12 +49,21 @@ export const metadata: Metadata = {
     title: "Round One Free — Guts Fight Club | MMA & Boxing Training",
     description:
       "Stop working out. Start fighting. Real MMA and Boxing coaching in Champa Gali, New Delhi. Claim your free Round One trial class.",
+    images: [
+      {
+        url: "/images/brand/og-guts-fight-club.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Guts Fight Club — Stop Working Out. Start Fighting. Round One Free in Champa Gali, New Delhi",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Round One Free — Guts Fight Club | MMA & Boxing Training",
     description:
       "Real MMA and Boxing coaching in Champa Gali, New Delhi. Zero ego. Round One is on us.",
+    images: ["/images/brand/og-guts-fight-club.jpg"],
   },
   robots: {
     index: true,
@@ -69,11 +78,12 @@ const structuredData = {
   description:
     "MMA and Boxing training gym in Champa Gali, Saket, New Delhi offering beginner-friendly and fighter-level coaching. First class free.",
   url: "https://gutsfightclub.com",
+  image: "https://gutsfightclub.com/images/brand/og-guts-fight-club.jpg",
   telephone: "+91-99585-79939",
-  sport: ["Boxing", "Mixed Martial Arts"],
+  sport: ["Boxing", "Mixed Martial Arts", "Muay Thai", "Wrestling"],
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Champa Gali, Lane 3, Saidulajab, Saket",
+    streetAddress: "Sultan Sadan, 276, Westend Marg, Champa Gali, Saidulajab",
     addressLocality: "New Delhi",
     addressRegion: "DL",
     postalCode: "110030",
@@ -83,12 +93,6 @@ const structuredData = {
     "@type": "GeoCoordinates",
     latitude: 28.5186,
     longitude: 77.1972,
-  },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "5.0",
-    bestRating: "5",
-    ratingCount: "50",
   },
 };
 

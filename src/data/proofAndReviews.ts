@@ -112,26 +112,6 @@ export const PROOF_MEDIA_ITEMS: readonly ProofMediaItem[] = [
     posterSrc: "/images/programs/wrestling.jpg",
     alt: "Training on the mats at Guts Fight Club",
   },
-  {
-    id: "slot-07",
-    code: "SLOT 07",
-    type: "upcoming",
-    title: "SPARRING ARCHIVE — COMING SOON",
-    caption: "Reserved archive slot for upcoming protected sparring footage.",
-    discipline: "UPCOMING REEL",
-    posterSrc: "/images/programs/mma.jpg",
-    alt: "Upcoming sparring archive reel slot at Guts Fight Club",
-  },
-  {
-    id: "slot-08",
-    code: "SLOT 08",
-    type: "upcoming",
-    title: "COACH CORNER — COMING SOON",
-    caption: "Reserved archive slot for upcoming corner breakdown reels.",
-    discipline: "UPCOMING REEL",
-    posterSrc: "/images/programs/boxing.jpg",
-    alt: "Upcoming coach corner reel slot at Guts Fight Club",
-  },
 ] as const;
 
 export const MEMBER_REVIEWS: readonly MemberReview[] = [
