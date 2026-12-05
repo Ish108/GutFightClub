@@ -3,37 +3,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import gsap from "gsap";
-import { Flame } from "lucide-react";
 import { playSound, preloadCoreSounds, unlockAudio } from "@/lib/soundManager";
 import { ArenaFlashes } from "@/components/hero/ArenaFlashes";
 
-type IntroPhase = "loading" | "ready" | "burning" | "done";
+type IntroPhase = "walkout" | "burning" | "done";
 
 const ARENA_IMAGE_URL = "/images/intro/ufc-arena-vibrant.jpg";
-const LOADER_STATUS_EARLY = "CHAMPA GALI · NEW DELHI";
-const LOADER_STATUS_MID = "CALIBRATING ARENA LIGHTS";
-const LOADER_STATUS_READY = "ARENA READY · STEP IN";
-const LOADER_DEFAULT_SEC = 1.35;
-const LOADER_EXIT_DEFAULT_SEC = 0.48;
-const LOADER_MAX_WAIT_MILLIS = 2200;
-const LOADER_HOLD_MILLIS = 120;
-
-function readTokenDurationSeconds(
-  tokenName: string,
-  fallbackSeconds: number
-): number {
-  if (typeof window === "undefined") return fallbackSeconds;
-  const raw = getComputedStyle(document.documentElement)
-    .getPropertyValue(tokenName)
-    .trim();
-  const parsed = Number.parseFloat(raw);
-  if (!Number.isFinite(parsed) || parsed <= 0) return fallbackSeconds;
-  const isMillis =
-    raw.length >= 2 &&
-    raw.charCodeAt(raw.length - 2) === 109 &&
-    raw.charCodeAt(raw.length - 1) === 115;
-  return isMillis ? parsed / 1000 : parsed;
-}
+const WALKOUT_HOLD_SEC = 1.75;
+const BURN_DISSOLVE_SEC = 1.05;
 
 const BURN_VERTEX_SHADER = /* glsl */ `
   varying vec2 vUv;
@@ -43,7 +20,7 @@ const BURN_VERTEX_SHADER = /* glsl */ `
   }
 `;
 
-// Vibrant live UFC arena shader with moving stadium searchlights + center-out burning page dissolve
+// Automatic 2.8s POV Arena Walkout shader: forward camera push-in + moving stadium searchlights + center-out burn dissolve
 const BURN_FRAGMENT_SHADER = /* glsl */ `
   precision highp float;
 
@@ -51,6 +28,7 @@ const BURN_FRAGMENT_SHADER = /* glsl */ `
   uniform vec2 uResolution;
   uniform vec2 uImageSize;
   uniform vec2 uParallax;
+  uniform float uWalkZoom;
   uniform float uBurn;
   uniform float uTime;
 
@@ -83,18 +61,18 @@ const BURN_FRAGMENT_SHADER = /* glsl */ `
     return v;
   }
 
-  // Object-fit: cover UV calculation so UFC arena fills any screen aspect cleanly
-  vec2 coverUv(vec2 uv, vec2 res, vec2 img) {
+  // Object-fit: cover UV with smooth forward POV walkout camera zoom
+  vec2 coverUv(vec2 uv, vec2 res, vec2 img, float zoom) {
     float screenRatio = res.x / max(res.y, 1.0);
     float imgRatio = img.x / max(img.y, 1.0);
     vec2 scale = screenRatio > imgRatio
       ? vec2(1.0, imgRatio / screenRatio)
       : vec2(screenRatio / imgRatio, 1.0);
-    vec2 centered = (uv - 0.5) * scale + 0.5;
+    vec2 zoomed = (uv - 0.5) / max(zoom, 1.0) + 0.5;
+    vec2 centered = (zoomed - 0.5) * scale + 0.5;
     return clamp(centered + uParallax * 0.014, 0.002, 0.998);
   }
 
-  // Subtle volumetric moving-head stadium searchlight with atmospheric mist scatter
   vec3 stadiumSpotlight(
     vec2 uv,
     float aspect,
@@ -132,20 +110,18 @@ const BURN_FRAGMENT_SHADER = /* glsl */ `
     vec2 uv = vUv;
     float aspect = uResolution.x / max(uResolution.y, 1.0);
 
-    vec2 imgUv = coverUv(uv, uResolution, uImageSize);
+    vec2 imgUv = coverUv(uv, uResolution, uImageSize, uWalkZoom);
     vec4 arenaTex = texture2D(uTex, imgUv);
 
-    // Vibrant, natural broadcast exposure (minimal vignette so live audience & stadium stay bright & alive)
     float vig = smoothstep(1.45, 0.25, length((uv - 0.5) * vec2(aspect, 1.0)));
     vec3 baseRgb = arenaTex.rgb * (0.94 + 0.10 * vig);
 
-    // Live drifting arena haze for volumetric searchlights
     float smokeA = 0.5 + 0.5 * fbm(vec2(uv.x * 3.6 + uTime * 0.05, uv.y * 2.8 - uTime * 0.03));
     float smokeB = 0.5 + 0.5 * fbm(vec2(uv.x * 5.2 - uTime * 0.04, uv.y * 3.4 - uTime * 0.025));
     float mist = mix(smokeA, smokeB, 0.5);
 
-    float swayL = sin(uTime * 0.42) * 0.14;
-    float swayR = cos(uTime * 0.38 + 0.6) * 0.14;
+    float swayL = sin(uTime * 0.85) * 0.16;
+    float swayR = cos(uTime * 0.78 + 0.6) * 0.16;
 
     vec3 coolWhite = vec3(0.95, 0.97, 1.0);
     vec3 warmGold  = vec3(1.0, 0.95, 0.86);
@@ -173,13 +149,11 @@ const BURN_FRAGMENT_SHADER = /* glsl */ `
     vec3 totalLight = (spotL + spotR) * 0.36;
     baseRgb = 1.0 - (1.0 - clamp(baseRgb, 0.0, 1.0)) * (1.0 - clamp(totalLight, 0.0, 0.65));
 
-    // When uBurn <= 0, display full vibrant live UFC arena
     if (uBurn <= 0.001) {
       gl_FragColor = vec4(baseRgb, 1.0);
       return;
     }
 
-    // Center-out burning page dissolve when user clicks ENTER THE ARENA
     vec2 centered = (uv - 0.5) * vec2(aspect, 1.0);
     float radial = length(centered);
     float cornerDist = length(vec2(aspect * 0.5, 0.5));
@@ -220,32 +194,48 @@ const BURN_FRAGMENT_SHADER = /* glsl */ `
 `;
 
 export function WalkoutIntro() {
-  const [phase, setPhase] = useState<IntroPhase>("loading");
+  const [phase, setPhase] = useState<IntroPhase>("walkout");
   const [webglFallback, setWebglFallback] = useState(false);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const prePaintImgRef = useRef<HTMLDivElement | null>(null);
   const fallbackBgRef = useRef<HTMLDivElement | null>(null);
-  const lobbyUiRef = useRef<HTMLDivElement | null>(null);
+  const overlayUiRef = useRef<HTMLDivElement | null>(null);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
   const fxLayerRef = useRef<HTMLDivElement | null>(null);
-  const enterBtnRef = useRef<HTMLButtonElement | null>(null);
-
-  const preloaderRef = useRef<HTMLDivElement | null>(null);
-  const loaderFillRef = useRef<HTMLDivElement | null>(null);
-  const loaderPctRef = useRef<HTMLSpanElement | null>(null);
-  const loaderStatusRef = useRef<HTMLParagraphElement | null>(null);
-  const loaderTrackRef = useRef<HTMLDivElement | null>(null);
+  const walkoutTlRef = useRef<gsap.core.Timeline | null>(null);
+  const completedRef = useRef(false);
 
   const shaderRef = useRef<{
+    uWalkZoom: { value: number };
     uBurn: { value: number };
     uParallax: { value: THREE.Vector2 };
     targetParallax: THREE.Vector2;
   } | null>(null);
 
   const isDone = phase === "done";
-  const isLoading = phase === "loading";
 
-  // Force scroll position to exact top on load & intro finish, locking scroll while intro is active
+  const finishIntroImmediately = useCallback(() => {
+    if (completedRef.current) return;
+    completedRef.current = true;
+    walkoutTlRef.current?.kill();
+    walkoutTlRef.current = null;
+    try {
+      window.sessionStorage.setItem("guts_arena_entered", "1");
+    } catch {
+      // ignore
+    }
+    window.dispatchEvent(new CustomEvent("guts:arena-entered"));
+    setPhase("done");
+  }, []);
+
+  const handleSkipIntro = useCallback(() => {
+    unlockAudio();
+    playSound("intro-arena", { volumeScale: 0.75 });
+    finishIntroImmediately();
+  }, [finishIntroImmediately]);
+
+  // Lock scroll while walkout is active; restore cleanly on completion
   useEffect(() => {
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
@@ -268,225 +258,68 @@ export function WalkoutIntro() {
     };
   }, [isDone]);
 
-  // Preload core arena SFX + auto-skip intro for repeat session visits or ?direct=1 ad links
+  // Preload SFX + bypass for reduced motion / repeat session visits / ?direct=1 ad links
   useEffect(() => {
     preloadCoreSounds();
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const isDirect = params.get("direct") === "1" || window.location.hash.length > 1;
-      const alreadyEntered = window.sessionStorage.getItem("guts_arena_entered") === "1";
-      if (isDirect || alreadyEntered) {
-        window.dispatchEvent(new CustomEvent("guts:arena-entered"));
-        setPhase("done");
-      }
-    } catch {
-      // Ignore storage restrictions
-    }
-  }, []);
-
-  // Continuous delta-clamped preloader (immune to initial hydration/shader stalls — never skips 0% -> 100%!)
-  useEffect(() => {
-    if (phase !== "loading") return;
-
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const isDirect = params.get("direct") === "1" || window.location.hash.length > 1;
-      const alreadyEntered = window.sessionStorage.getItem("guts_arena_entered") === "1";
-      if (isDirect || alreadyEntered) {
-        window.dispatchEvent(new CustomEvent("guts:arena-entered"));
-        setPhase("done");
-        return;
-      }
-    } catch {
-      // Ignore storage restrictions
-    }
 
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    if (prefersReduced) {
-      setPhase("ready");
+    let shouldBypass = prefersReduced;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const isDirect =
+        params.get("direct") === "1" || window.location.hash.length > 1;
+      const alreadyEntered =
+        window.sessionStorage.getItem("guts_arena_entered") === "1";
+      if (isDirect || alreadyEntered) {
+        shouldBypass = true;
+      }
+    } catch {
+      // ignore
+    }
+
+    if (shouldBypass) {
+      finishIntroImmediately();
       return;
     }
 
-    let cancelled = false;
-    let assetsReady = false;
-    let maxWaitTimer: number | null = null;
-    let holdTimer: number | null = null;
-    let exitTween: gsap.core.Tween | null = null;
-    let rafId = 0;
+    // Unlock & play arena bell if user taps/clicks anywhere during the walkout
+    const onEarlyGesture = () => {
+      unlockAudio();
+      playSound("intro-arena");
+      window.removeEventListener("pointerdown", onEarlyGesture);
+    };
+    window.addEventListener("pointerdown", onEarlyGesture, { passive: true });
 
-    const loaderDurSec = Math.max(
-      1.2,
-      readTokenDurationSeconds("--dur-intro-loader", LOADER_DEFAULT_SEC)
-    );
-    const exitDurSec = readTokenDurationSeconds(
-      "--dur-intro-loader-exit",
-      LOADER_EXIT_DEFAULT_SEC
-    );
-
-    let lastPct = -1;
-    let lastStatus = "";
-
-    const applyProgressToDom = (val: number) => {
-      const clamped = Math.max(0, Math.min(100, val));
-      if (loaderFillRef.current) {
-        loaderFillRef.current.style.transform = `scaleX(${(clamped / 100).toFixed(4)})`;
-      }
-
-      const rounded = Math.round(clamped);
-      if (rounded !== lastPct) {
-        lastPct = rounded;
-        if (loaderPctRef.current) {
-          loaderPctRef.current.textContent = `${String(rounded).padStart(2, "0")}%`;
-        }
-        if (loaderTrackRef.current) {
-          loaderTrackRef.current.setAttribute("aria-valuenow", String(rounded));
-        }
-      }
-
-      const nextStatus =
-        clamped < 40
-          ? LOADER_STATUS_EARLY
-          : clamped < 85
-            ? LOADER_STATUS_MID
-            : LOADER_STATUS_READY;
-
-      if (nextStatus !== lastStatus) {
-        lastStatus = nextStatus;
-        if (loaderStatusRef.current) {
-          loaderStatusRef.current.textContent = nextStatus;
-        }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.repeat) return;
+      if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        handleSkipIntro();
       }
     };
-
-    applyProgressToDom(0);
-
-    const arenaImageReady = new Promise<void>((resolve) => {
-      const probe = new Image();
-      probe.src = ARENA_IMAGE_URL;
-      const finishDecode = () => {
-        if (typeof probe.decode === "function") {
-          probe.decode().then(() => resolve()).catch(() => resolve());
-        } else {
-          resolve();
-        }
-      };
-      if (probe.complete && probe.naturalWidth > 0) {
-        finishDecode();
-      } else {
-        probe.onload = finishDecode;
-        probe.onerror = () => resolve();
-      }
-    });
-
-    const fontsReady =
-      typeof document !== "undefined" && document.fonts?.ready
-        ? document.fonts.ready.then(() => undefined).catch(() => undefined)
-        : Promise.resolve();
-
-    const maxWaitCap = new Promise<void>((resolve) => {
-      maxWaitTimer = window.setTimeout(resolve, LOADER_MAX_WAIT_MILLIS);
-    });
-
-    void Promise.race([
-      Promise.all([arenaImageReady, fontsReady]),
-      maxWaitCap,
-    ]).then(() => {
-      if (!cancelled) {
-        assetsReady = true;
-      }
-    });
-
-    // Wait 2 painted frames so initial hydration/WebGL compilation finishes before counting begins,
-    // then advance smoothly with strictly clamped dt <= 25ms per painted frame (mathematically impossible to jump!)
-    let linearT = 0;
-    let lastNow = 0;
-
-    const finishPreloader = () => {
-      if (cancelled) return;
-      applyProgressToDom(100);
-      holdTimer = window.setTimeout(() => {
-        if (cancelled) return;
-        if (preloaderRef.current) {
-          exitTween = gsap.to(preloaderRef.current, {
-            autoAlpha: 0,
-            yPercent: -4,
-            duration: exitDurSec,
-            ease: "power3.inOut",
-            onComplete: () => {
-              if (!cancelled) {
-                setPhase("ready");
-              }
-            },
-          });
-        } else {
-          setPhase("ready");
-        }
-      }, LOADER_HOLD_MILLIS);
-    };
-
-    const tick = (now: number) => {
-      if (cancelled) return;
-      if (lastNow === 0) {
-        lastNow = now;
-        rafId = window.requestAnimationFrame(tick);
-        return;
-      }
-
-      // Clamp frame delta to <= 25ms so any main-thread hitch NEVER skips numbers
-      const dt = Math.min(0.025, Math.max(0.004, (now - lastNow) / 1000));
-      lastNow = now;
-
-      // Gently cruise near 92% only if assets are still decoding; otherwise glide smoothly to 1.0
-      const stepRate = !assetsReady && linearT >= 0.88 ? 0.08 : 1 / loaderDurSec;
-      const cap = assetsReady ? 1 : 0.94;
-      linearT = Math.min(cap, linearT + dt * stepRate);
-
-      // Silky cubic ease-in-out display curve
-      const eased =
-        linearT < 0.5
-          ? 2 * linearT * linearT
-          : 1 - Math.pow(-2 * linearT + 2, 2) / 2;
-      applyProgressToDom(eased * 100);
-
-      if (linearT >= 0.999 && assetsReady) {
-        finishPreloader();
-        return;
-      }
-
-      rafId = window.requestAnimationFrame(tick);
-    };
-
-    // Start after 2 painted frames so frame 0 renders 00% cleanly on screen first
-    rafId = window.requestAnimationFrame(() => {
-      if (cancelled) return;
-      rafId = window.requestAnimationFrame(tick);
-    });
+    window.addEventListener("keydown", onKeyDown);
 
     return () => {
-      cancelled = true;
-      window.cancelAnimationFrame(rafId);
-      exitTween?.kill();
-      if (maxWaitTimer !== null) window.clearTimeout(maxWaitTimer);
-      if (holdTimer !== null) window.clearTimeout(holdTimer);
+      window.removeEventListener("pointerdown", onEarlyGesture);
+      window.removeEventListener("keydown", onKeyDown);
     };
-  }, [phase]);
+  }, [finishIntroImmediately, handleSkipIntro]);
 
-  // Mount Three.js WebGL Vibrant UFC Arena + Center-Out Burn Shader and dispose cleanly when done
+  // Mount Three.js WebGL Arena POV Walkout + Center-Out Burn Dissolve
   useEffect(() => {
     if (isDone) return;
-    const canvasEl = canvasRef.current;
-    if (!canvasEl) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
 
     let renderer: THREE.WebGLRenderer | null = null;
     try {
       renderer = new THREE.WebGLRenderer({
-        canvas: canvasEl,
+        canvas,
         alpha: true,
         antialias: true,
-        premultipliedAlpha: false,
         powerPreference: "high-performance",
       });
     } catch {
@@ -495,82 +328,86 @@ export function WalkoutIntro() {
     }
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
     renderer.setClearColor(0x000000, 0);
 
     const scene = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
-    const uniforms = {
-      uTex: { value: null as THREE.Texture | null },
-      uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
-      uImageSize: { value: new THREE.Vector2(1376, 768) },
-      uParallax: { value: new THREE.Vector2(0, 0) },
-      uBurn: { value: 0 },
-      uTime: { value: 0 },
+    const uResolution = {
+      value: new THREE.Vector2(window.innerWidth, window.innerHeight),
     };
+    const uImageSize = { value: new THREE.Vector2(1920, 1080) };
+    const uParallax = { value: new THREE.Vector2(0, 0) };
+    const targetParallax = new THREE.Vector2(0, 0);
+    const uWalkZoom = { value: 1.0 };
+    const uBurn = { value: 0.0 };
+    const uTime = { value: 0.0 };
 
-    let texReady = false;
-    const loader = new THREE.TextureLoader();
-    const arenaTex = loader.load(ARENA_IMAGE_URL, (tex) => {
-      const img = tex.image as HTMLImageElement | undefined;
-      if (img && img.naturalWidth && img.naturalHeight) {
-        uniforms.uImageSize.value.set(img.naturalWidth, img.naturalHeight);
+    let textureReady = false;
+    let firstTextureFramePainted = false;
+
+    const texLoader = new THREE.TextureLoader();
+    const arenaTex = texLoader.load(ARENA_IMAGE_URL, (loaded) => {
+      const img = loaded.image as HTMLImageElement | undefined;
+      if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
+        uImageSize.value.set(img.naturalWidth, img.naturalHeight);
       }
-      tex.needsUpdate = true;
-      texReady = true;
+      textureReady = true;
     });
     arenaTex.minFilter = THREE.LinearFilter;
     arenaTex.magFilter = THREE.LinearFilter;
     arenaTex.generateMipmaps = false;
-    arenaTex.colorSpace = THREE.SRGBColorSpace;
-    uniforms.uTex.value = arenaTex;
 
-    const targetParallax = new THREE.Vector2(0, 0);
-    shaderRef.current = {
-      uBurn: uniforms.uBurn,
-      uParallax: uniforms.uParallax,
-      targetParallax,
-    };
-
-    const geometry = new THREE.PlaneGeometry(2, 2);
     const material = new THREE.ShaderMaterial({
+      uniforms: {
+        uTex: { value: arenaTex },
+        uResolution,
+        uImageSize,
+        uParallax,
+        uWalkZoom,
+        uBurn,
+        uTime,
+      },
       vertexShader: BURN_VERTEX_SHADER,
       fragmentShader: BURN_FRAGMENT_SHADER,
-      uniforms,
       transparent: true,
+      depthTest: false,
+      depthWrite: false,
     });
 
+    const geometry = new THREE.PlaneGeometry(2, 2);
     const mesh = new THREE.Mesh(geometry, material);
     scene.add(mesh);
 
+    shaderRef.current = { uWalkZoom, uBurn, uParallax, targetParallax };
+
     const handleResize = () => {
       if (!renderer) return;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(window.innerWidth, window.innerHeight, false);
-      uniforms.uResolution.value.set(window.innerWidth, window.innerHeight);
+      uResolution.value.set(window.innerWidth, window.innerHeight);
     };
-    handleResize();
-    window.addEventListener("resize", handleResize);
 
     const handlePointerMove = (e: PointerEvent) => {
-      if (e.pointerType === "touch") return;
-      const nx = e.clientX / window.innerWidth - 0.5;
-      const ny = e.clientY / window.innerHeight - 0.5;
-      targetParallax.set(-nx, ny);
+      const nx = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
+      const ny = (e.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
+      targetParallax.set(nx, -ny);
     };
+
+    window.addEventListener("resize", handleResize);
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
 
     let rafId = 0;
-    let prePaintHidden = false;
     const startTime = performance.now();
 
     const tick = (now: number) => {
-      uniforms.uTime.value = (now - startTime) * 0.001;
-      uniforms.uParallax.value.lerp(targetParallax, 0.06);
-      if (texReady) {
-        renderer?.render(scene, camera);
-        // Hide instant pre-paint <img> once WebGL canvas has rendered the texture cleanly
-        if (!prePaintHidden && prePaintImgRef.current) {
-          prePaintHidden = true;
+      uTime.value = (now - startTime) * 0.001;
+      uParallax.value.lerp(targetParallax, 0.07);
+      if (renderer && textureReady) {
+        renderer.render(scene, camera);
+        if (!firstTextureFramePainted && prePaintImgRef.current) {
+          firstTextureFramePainted = true;
           prePaintImgRef.current.style.opacity = "0";
           prePaintImgRef.current.style.visibility = "hidden";
         }
@@ -591,133 +428,116 @@ export function WalkoutIntro() {
     };
   }, [isDone]);
 
-  // Click "ENTER THE ARENA" or press Enter -> Center-Out Burning Page Dissolve
-  const handleSkipIntro = useCallback(() => {
-    try {
-      window.sessionStorage.setItem("guts_arena_entered", "1");
-    } catch {
-      // ignore
-    }
-    unlockAudio();
-    window.dispatchEvent(new CustomEvent("guts:arena-entered"));
-    setPhase("done");
-  }, []);
+  // Automatic 2.8s POV Arena Walkout Timeline -> Seamless Center-Out Burn Into Hero
+  useEffect(() => {
+    if (isDone || completedRef.current) return;
 
-  const handleEnterArena = useCallback(() => {
-    if (phase !== "ready") return;
+    const tl = gsap.timeline({
+      onComplete: () => {
+        finishIntroImmediately();
+      },
+    });
+    walkoutTlRef.current = tl;
 
-    try {
-      window.sessionStorage.setItem("guts_arena_entered", "1");
-    } catch {
-      // ignore
-    }
-
-    // Unlock Web Audio on this user gesture and trigger Sound 1 (Ring Bell + Crowd Roar) at 0ms
-    unlockAudio();
-    playSound("intro-arena");
-
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReduced) {
-      window.dispatchEvent(new CustomEvent("guts:arena-entered"));
-      setPhase("done");
-      return;
+    // 0.0s -> 1.75s: Smooth POV forward walk-in toward the glowing Octagon + progress fill
+    if (shaderRef.current) {
+      tl.to(
+        shaderRef.current.uWalkZoom,
+        {
+          value: 1.28,
+          duration: WALKOUT_HOLD_SEC + 0.35,
+          ease: "power2.in",
+        },
+        0
+      );
+    } else if (fallbackBgRef.current) {
+      tl.fromTo(
+        fallbackBgRef.current,
+        { scale: 1 },
+        { scale: 1.22, duration: WALKOUT_HOLD_SEC + 0.35, ease: "power2.in" },
+        0
+      );
     }
 
-    setPhase("burning");
-
-    // Ensure pre-paint static image is hidden before center burn opens transparent hole
     if (prePaintImgRef.current) {
-      prePaintImgRef.current.style.opacity = "0";
-      prePaintImgRef.current.style.visibility = "hidden";
+      tl.fromTo(
+        prePaintImgRef.current,
+        { scale: 1 },
+        { scale: 1.22, duration: WALKOUT_HOLD_SEC, ease: "power2.in" },
+        0
+      );
     }
 
-    window.dispatchEvent(new CustomEvent("guts:arena-entered"));
+    if (progressBarRef.current) {
+      tl.fromTo(
+        progressBarRef.current,
+        { scaleX: 0 },
+        { scaleX: 1, duration: WALKOUT_HOLD_SEC, ease: "none" },
+        0
+      );
+    }
 
-    if (lobbyUiRef.current) {
-      gsap.killTweensOf(lobbyUiRef.current);
-      gsap.to(lobbyUiRef.current, {
-        autoAlpha: 0,
-        scale: 1.06,
-        duration: 0.35,
-        ease: "power2.in",
-      });
+    // 1.55s: Fade out walkout UI & camera flashes cleanly right before burn opens
+    if (overlayUiRef.current) {
+      tl.to(
+        overlayUiRef.current,
+        {
+          autoAlpha: 0,
+          scale: 1.05,
+          duration: 0.3,
+          ease: "power2.in",
+        },
+        WALKOUT_HOLD_SEC - 0.2
+      );
     }
 
     if (fxLayerRef.current) {
-      gsap.killTweensOf(fxLayerRef.current);
-      gsap.to(fxLayerRef.current, {
-        autoAlpha: 0,
-        duration: 0.38,
-        ease: "power2.out",
-      });
+      tl.to(
+        fxLayerRef.current,
+        { autoAlpha: 0, duration: 0.32, ease: "power2.out" },
+        WALKOUT_HOLD_SEC - 0.15
+      );
     }
+
+    // 1.75s -> 2.8s: Automatic Center-Out Burning Page Dissolve directly into Hero!
+    tl.add(() => {
+      if (completedRef.current) return;
+      setPhase("burning");
+      if (prePaintImgRef.current) {
+        prePaintImgRef.current.style.opacity = "0";
+        prePaintImgRef.current.style.visibility = "hidden";
+      }
+      window.dispatchEvent(new CustomEvent("guts:arena-entered"));
+      playSound("intro-arena");
+    }, WALKOUT_HOLD_SEC);
 
     if (shaderRef.current) {
-      gsap.to(shaderRef.current.uBurn, {
-        value: 1.0,
-        duration: 1.45,
-        ease: "power2.inOut",
-        onComplete: () => {
-          setPhase("done");
+      tl.to(
+        shaderRef.current.uBurn,
+        {
+          value: 1.0,
+          duration: BURN_DISSOLVE_SEC,
+          ease: "power2.inOut",
         },
-      });
+        WALKOUT_HOLD_SEC
+      );
     } else if (fallbackBgRef.current) {
-      gsap.to(fallbackBgRef.current, {
-        autoAlpha: 0,
-        scale: 1.06,
-        duration: 0.65,
-        ease: "power2.inOut",
-        onComplete: () => {
-          setPhase("done");
+      tl.to(
+        fallbackBgRef.current,
+        {
+          autoAlpha: 0,
+          scale: 1.32,
+          duration: 0.65,
+          ease: "power2.inOut",
         },
-      });
-    } else {
-      setPhase("done");
+        WALKOUT_HOLD_SEC
+      );
     }
-  }, [phase]);
-
-  // Animate Lobby UI in smoothly + enable Enter keyboard trigger ONLY once phase === "ready"
-  useEffect(() => {
-    if (phase !== "ready") return;
-
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    const tweens: gsap.core.Tween[] = [];
-    if (lobbyUiRef.current) {
-      if (prefersReduced) {
-        gsap.set(lobbyUiRef.current, { autoAlpha: 1, y: 0, scale: 1 });
-      } else {
-        tweens.push(
-          gsap.fromTo(
-            lobbyUiRef.current,
-            { autoAlpha: 0, y: 14, scale: 0.98 },
-            { autoAlpha: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out" }
-          )
-        );
-      }
-    }
-
-    enterBtnRef.current?.focus({ preventScroll: true });
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.repeat) return;
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        handleEnterArena();
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
 
     return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      tweens.forEach((t) => t.kill());
+      tl.kill();
     };
-  }, [phase, handleEnterArena]);
+  }, [finishIntroImmediately, isDone]);
 
   if (isDone) return null;
 
@@ -725,11 +545,11 @@ export function WalkoutIntro() {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Enter Guts Fight Club Arena"
+      aria-label="Entering Guts Fight Club Arena"
       className="fixed inset-0 overflow-hidden"
       style={{ zIndex: "var(--z-modal)" }}
     >
-      {/* Instant first-paint vibrant arena image (hides seamlessly the instant WebGL renders frame 0) */}
+      {/* Instant first-paint arena image (hides seamlessly once WebGL renders frame 0) */}
       {!webglFallback && (
         <div
           ref={prePaintImgRef}
@@ -745,7 +565,7 @@ export function WalkoutIntro() {
         </div>
       )}
 
-      {/* Full-Viewport WebGL Vibrant Live UFC Octagon Arena + Center-Out Burn Dissolve Canvas */}
+      {/* Full-Viewport WebGL POV Arena Walkout + Center-Out Burn Dissolve Canvas */}
       {!webglFallback ? (
         <canvas
           ref={canvasRef}
@@ -767,7 +587,7 @@ export function WalkoutIntro() {
         </div>
       )}
 
-      {/* Sparkling Live Audience Camera Flashes */}
+      {/* Live Audience Camera Flashes */}
       <div
         ref={fxLayerRef}
         className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -776,30 +596,32 @@ export function WalkoutIntro() {
         <ArenaFlashes />
       </div>
 
-      {/* UFC Tournament Cage Lobby + "ENTER THE ARENA" Button */}
+      {/* Zero-Click Automatic Walkout Overlay + Optional Skip Button */}
       <div
-        ref={lobbyUiRef}
-        aria-hidden={isLoading}
-        className={`relative flex h-full w-full flex-col items-center justify-between px-[var(--gutter)] py-[var(--space-7)] text-center opacity-0 invisible${isLoading ? " pointer-events-none" : ""}`}
+        ref={overlayUiRef}
+        className="relative flex h-full w-full flex-col items-center justify-between px-[var(--gutter)] py-[var(--space-7)] text-center"
         style={{ zIndex: "var(--z-overlay)" }}
       >
-        {/* Top Main Event Broadcast Telemetry + Unobtrusive Skip Control */}
+        {/* Top Broadcast Tag + Optional Skip Button */}
         <div className="relative flex w-full items-center justify-center">
           <div className="hud-tabular inline-flex items-center gap-[var(--space-3)] border border-[var(--border-strong)] bg-[var(--color-hud-glass)] px-[var(--space-4)] py-[var(--space-2)] font-[family-name:var(--font-cond)] text-[length:var(--text-micro)] font-[var(--weight-bold)] uppercase tracking-[var(--tracking-eyebrow)] text-[var(--color-white)]">
-            <span className="live-dot inline-block h-[var(--space-2)] w-[var(--space-2)]" aria-hidden="true" />
-            <span>MAIN EVENT · CHAMPA GALI, NEW DELHI</span>
+            <span
+              className="live-dot inline-block h-[var(--space-2)] w-[var(--space-2)]"
+              aria-hidden="true"
+            />
+            <span>ENTERING THE ARENA · CHAMPA GALI, NEW DELHI</span>
           </div>
 
           <button
             type="button"
             onClick={handleSkipIntro}
-            className="hud-tabular absolute right-0 cursor-pointer border border-[var(--color-border-dark-strong)] bg-[var(--color-hud-glass)] px-[var(--space-3)] py-[var(--space-2)] font-[family-name:var(--font-cond)] text-[length:var(--text-micro)] font-[var(--weight-bold)] uppercase tracking-[var(--tracking-hud)] text-[var(--color-text-dark-secondary)] transition-colors hover:border-[var(--color-red)] hover:text-[var(--color-white)]"
+            className="hud-tabular absolute right-0 cursor-pointer border border-[var(--color-border-dark-strong)] bg-[var(--color-hud-glass)] px-[var(--space-4)] py-[var(--space-2)] font-[family-name:var(--font-cond)] text-[length:var(--text-xs)] font-[var(--weight-bold)] uppercase tracking-[var(--tracking-hud)] text-[var(--color-canvas)] transition-colors hover:border-[var(--color-red)] hover:text-[var(--color-white)]"
           >
             SKIP →
           </button>
         </div>
 
-        {/* Center Octagon Crest + Enter The Arena CTA (soft local scrim keeps crowd vibrant around it) */}
+        {/* Center Brand Crest + Auto-Walkout Progress Bar (Zero Click Required) */}
         <div className="intro-center-scrim flex flex-col items-center gap-[var(--space-5)]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -812,63 +634,16 @@ export function WalkoutIntro() {
             MMA · BOXING · REAL COACHES · ZERO EGO
           </p>
 
-          <button
-            ref={enterBtnRef}
-            type="button"
-            onClick={handleEnterArena}
-            disabled={phase !== "ready"}
-            className="cta-primary cursor-pointer px-[var(--space-7)] py-[var(--space-4)] text-[length:var(--text-body-lg)]"
-            style={{ boxShadow: "var(--shadow-cta-pulse)" }}
-          >
-            <Flame className="h-[var(--space-5)] w-[var(--space-5)]" aria-hidden="true" />
-            <span>ENTER THE ARENA</span>
-          </button>
-        </div>
-
-        {/* Bottom Subtle Arena Cue */}
-        <p className="hud-tabular inline-flex items-center border border-[var(--border-strong)] bg-[var(--color-hud-glass)] px-[var(--space-4)] py-[var(--space-2)] font-[family-name:var(--font-cond)] text-[length:var(--text-micro)] font-[var(--weight-bold)] uppercase tracking-[var(--tracking-eyebrow)] text-[var(--color-canvas)]">
-          CLICK OR PRESS ENTER · ROUND ONE IS ON US
-        </p>
-      </div>
-
-      {/* Sleek Cinematic Obsidian Preloader Bar (mounts over warm WebGL arena until ready) */}
-      {isLoading && (
-        <div
-          ref={preloaderRef}
-          className="intro-preloader-screen"
-          aria-live="polite"
-          aria-label="Preparing Guts Fight Club Arena"
-        >
-          <div className="intro-preloader-inner">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/brand/logo-dark-hero.png"
-              alt="Guts Fight Club"
-              className="intro-loader-logo"
-            />
-
-            <p ref={loaderStatusRef} className="intro-loader-status">
-              {LOADER_STATUS_EARLY}
-            </p>
-
-            <div
-              ref={loaderTrackRef}
-              className="intro-loader-track"
-              role="progressbar"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={0}
-              aria-label="Arena loading progress"
-            >
-              <div ref={loaderFillRef} className="intro-loader-fill" />
-            </div>
-
-            <span ref={loaderPctRef} className="intro-loader-pct hud-tabular">
-              00%
-            </span>
+          <div className="intro-loader-track" aria-hidden="true">
+            <div ref={progressBarRef} className="intro-loader-fill" />
           </div>
         </div>
-      )}
+
+        {/* Bottom Cue */}
+        <p className="hud-tabular border border-[var(--color-border-dark-strong)] bg-[var(--color-hud-glass)] px-[var(--space-4)] py-[var(--space-2)] font-[family-name:var(--font-cond)] text-[length:var(--text-micro)] font-[var(--weight-bold)] uppercase tracking-[var(--tracking-eyebrow)] text-[var(--color-white)]">
+          ROUND ONE IS ON US · PRESS ESC OR SKIP ANYTIME
+        </p>
+      </div>
     </div>
   );
 }
