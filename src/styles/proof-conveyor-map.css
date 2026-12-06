@@ -79,7 +79,7 @@
     text-transform: uppercase;
   }
 
-  /* Main Stepped Pyramid Conveyor Stage */
+  /* Main Stepped Pyramid Conveyor Stage — Clean Matte Obsidian Editorial Gallery Wall */
   .voku-stage {
     position: relative;
     width: 100%;
@@ -87,17 +87,18 @@
     overflow: hidden;
     background-color: var(--color-obsidian);
     background-image:
-      linear-gradient(
-        to right,
-        var(--color-grid-line) var(--border-hairline),
-        transparent var(--border-hairline)
+      radial-gradient(
+        ellipse 62% 54% at 50% 48%,
+        var(--color-arena-glow-c) 0%,
+        transparent 72%
       ),
       linear-gradient(
-        to bottom,
-        var(--color-grid-line) var(--border-hairline),
-        transparent var(--border-hairline)
+        180deg,
+        var(--color-obsidian-deep) 0%,
+        transparent 16%,
+        transparent 84%,
+        var(--color-obsidian-deep) 100%
       );
-    background-size: var(--hero-grid-size) var(--hero-grid-size);
     background-position: center;
     cursor: grab;
     user-select: none;
@@ -848,7 +849,18 @@
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 10;
-    background-color: var(--color-surface-media);
+    background-color: var(--color-obsidian-deep);
+    background-image:
+      radial-gradient(
+        ellipse 62% 58% at 50% 24%,
+        var(--color-arena-glow-s) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 55% 48% at 50% 78%,
+        var(--color-red-glow) 0%,
+        transparent 74%
+      );
     overflow: hidden;
   }
 

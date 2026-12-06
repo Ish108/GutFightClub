@@ -145,22 +145,24 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Deep Obsidian Championship Arena Stage */
+  /* Deep Obsidian Championship Arena Stage (Photographic Depth — Zero Graph-Paper Grid) */
   .hero-arena-bg {
     background-color: var(--color-obsidian-deep);
     background-image:
-      radial-gradient(ellipse 40% 38% at 50% 42%, var(--color-arena-glow-c), transparent 70%),
-      radial-gradient(ellipse 35% 45% at 24% 52%, var(--color-arena-glow-s), transparent 72%),
-      radial-gradient(ellipse 35% 45% at 76% 52%, var(--color-arena-glow-s), transparent 72%),
-      linear-gradient(to right, var(--color-grid-line) var(--border-hairline), transparent var(--border-hairline)),
-      linear-gradient(to bottom, var(--color-grid-line) var(--border-hairline), transparent var(--border-hairline));
-    background-size:
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      var(--hero-grid-size) var(--hero-grid-size),
-      var(--hero-grid-size) var(--hero-grid-size);
-    background-position: center;
+      linear-gradient(
+        180deg,
+        var(--color-scrim-heavy) 0%,
+        var(--color-cylinder-scrim) 34%,
+        var(--color-scrim-heavy) 80%,
+        var(--color-obsidian-deep) 100%
+      ),
+      radial-gradient(ellipse 46% 42% at 50% 42%, var(--color-arena-glow-c), transparent 72%),
+      radial-gradient(ellipse 38% 46% at 24% 50%, var(--color-arena-glow-s), transparent 74%),
+      radial-gradient(ellipse 38% 46% at 76% 50%, var(--color-arena-glow-s), transparent 74%),
+      url("/images/intro/ufc-arena-bg.jpg");
+    background-size: cover;
+    background-position: center 35%;
+    background-repeat: no-repeat;
   }
 
   /* Per-Fighter Volumetric Overhead Championship Spotlight (Smoky Soft Edges — blur on parent, feathered mask on beam) */
@@ -229,6 +231,7 @@
     height: var(--spot-lamp-h);
     transform: translateX(-50%);
     border-radius: var(--radius-circle);
+    opacity: 0.42;
     background: radial-gradient(
       ellipse at center,
       var(--color-spot-lamp-core) 0%,
@@ -1317,31 +1320,29 @@
      ======================================================================== */
   .aerial-stage-shell {
     min-height: calc(100svh - var(--topbar-height));
-    padding-block: var(--space-4) var(--space-3);
+    padding-block: var(--space-2) var(--space-1);
     scroll-margin-top: var(--topbar-height);
     overflow: clip;
     background-color: var(--color-obsidian);
     border-top: var(--border-hairline) solid var(--color-border-dark);
     background-image:
       radial-gradient(
-        ellipse 48% 42% at 50% 58%,
-        var(--color-aerial-radar-wash),
+        ellipse 56% 42% at 50% 12%,
+        var(--color-arena-glow-s) 0%,
+        transparent 68%
+      ),
+      radial-gradient(
+        ellipse 50% 44% at 50% 58%,
+        var(--color-aerial-radar-wash) 0%,
         transparent 72%
       ),
       linear-gradient(
-        to right,
-        var(--color-aerial-grid) var(--border-hairline),
-        transparent var(--border-hairline)
-      ),
-      linear-gradient(
-        to bottom,
-        var(--color-aerial-grid) var(--border-hairline),
-        transparent var(--border-hairline)
+        180deg,
+        var(--color-obsidian-deep) 0%,
+        var(--color-obsidian) 48%,
+        var(--color-obsidian-deep) 100%
       );
-    background-size:
-      100% 100%,
-      var(--aerial-grid-size) var(--aerial-grid-size),
-      var(--aerial-grid-size) var(--aerial-grid-size);
+    background-size: cover;
     background-position: center;
   }
 
@@ -3593,6 +3594,7 @@
     min-height: var(--review-card-min-h);
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     gap: var(--space-3);
     padding: var(--space-4);
     border-radius: var(--radius-sharp);
@@ -6580,21 +6582,26 @@
     max-width: var(--measure);
   }
 
-  /* 3-Step Horizontal Combat Rail */
+  /* 3-Step Horizontal Combat Rail — Frosted Obsidian Bar for Razor Contrast over Arena Lights */
   .fight-card-steps {
     position: relative;
     margin: var(--space-4) var(--space-0) var(--space-2) var(--space-0);
-    padding: var(--space-6) var(--space-0) var(--space-0) var(--space-0);
+    padding: var(--space-5);
     list-style: none;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-5);
+    background-color: var(--color-hud-glass);
+    backdrop-filter: blur(var(--blur-hud));
+    -webkit-backdrop-filter: blur(var(--blur-hud));
+    border: var(--border-hairline) solid var(--color-border-dark-strong);
   }
 
   @media (min-width: 48rem) {
     .fight-card-steps {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--space-6);
+      padding: var(--space-6);
     }
   }
 
@@ -7608,10 +7615,11 @@
     inset: var(--space-0);
     pointer-events: none;
     background: radial-gradient(
-      ellipse 56% 85% at 50% 100%,
-      var(--color-portal-glow) 0%,
-      transparent 72%
+      ellipse 64% 26% at 50% 100%,
+      var(--color-red-glow) 0%,
+      transparent 74%
     );
+    border-bottom: var(--border-bold) solid var(--color-red);
   }
 
   .portal-threshold-inner {

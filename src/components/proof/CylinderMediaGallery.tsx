@@ -642,6 +642,8 @@ export function CylinderMediaGallery({
                     src={item.posterSrc}
                     alt={item.alt}
                     fill
+                    priority
+                    loading="eager"
                     sizes="(max-width: 768px) 78vw, 420px"
                     draggable={false}
                     className="voku-card-media"
