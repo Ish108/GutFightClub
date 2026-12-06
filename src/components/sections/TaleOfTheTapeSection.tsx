@@ -416,7 +416,7 @@ export function TaleOfTheTapeSection() {
       id="tale-of-the-tape"
       aria-labelledby="round-two-heading"
       data-tape-section="true"
-      className="relative w-full bg-[var(--color-obsidian-deep)]"
+      className="tape-section-arena relative w-full"
       style={{
         overflowX: "clip",
         scrollMarginTop: "var(--topbar-height)",

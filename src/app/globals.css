@@ -689,14 +689,24 @@
     border-radius: var(--radius-none);
     background-color: var(--color-obsidian-deep);
     background-image:
-      radial-gradient(ellipse 52% 40% at 50% 18%, var(--color-portal-glow), transparent 72%),
-      linear-gradient(to right, var(--color-grid-line) var(--border-hairline), transparent var(--border-hairline)),
-      linear-gradient(to bottom, var(--color-grid-line) var(--border-hairline), transparent var(--border-hairline));
-    background-size:
-      100% 100%,
-      var(--hero-grid-size) var(--hero-grid-size),
-      var(--hero-grid-size) var(--hero-grid-size);
-    background-position: center;
+      linear-gradient(
+        90deg,
+        var(--color-scrim-heavy) 0%,
+        var(--color-cylinder-scrim) 44%,
+        var(--color-scrim-soft) 78%,
+        var(--color-scrim-mid) 100%
+      ),
+      linear-gradient(
+        180deg,
+        var(--color-cylinder-scrim) 0%,
+        transparent 24%,
+        transparent 72%,
+        var(--color-obsidian-deep) 100%
+      ),
+      url("/images/sections/tale-of-the-tape-gym-bg.jpg");
+    background-size: cover;
+    background-position: center 48%;
+    background-repeat: no-repeat;
   }
 
   .tunnel-portal-frame {
@@ -949,20 +959,15 @@
         transparent 72%
       ),
       linear-gradient(
-        to right,
-        var(--color-grid-line) var(--border-hairline),
-        transparent var(--border-hairline)
+        180deg,
+        var(--color-cylinder-scrim) 0%,
+        var(--color-scrim-mid) 45%,
+        var(--color-cylinder-scrim) 100%
       ),
-      linear-gradient(
-        to bottom,
-        var(--color-grid-line) var(--border-hairline),
-        transparent var(--border-hairline)
-      );
-    background-size:
-      100% 100%,
-      var(--hero-grid-size) var(--hero-grid-size),
-      var(--hero-grid-size) var(--hero-grid-size);
+      url("/images/sections/tale-of-the-tape-gym-bg.jpg");
+    background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
   }
 
   .tape-pane-gym {
@@ -1326,24 +1331,23 @@
     background-color: var(--color-obsidian);
     border-top: var(--border-hairline) solid var(--color-border-dark);
     background-image:
-      radial-gradient(
-        ellipse 56% 42% at 50% 12%,
-        var(--color-arena-glow-s) 0%,
-        transparent 68%
-      ),
-      radial-gradient(
-        ellipse 50% 44% at 50% 58%,
-        var(--color-aerial-radar-wash) 0%,
-        transparent 72%
-      ),
       linear-gradient(
         180deg,
-        var(--color-obsidian-deep) 0%,
-        var(--color-obsidian) 48%,
+        var(--color-cylinder-scrim) 0%,
+        var(--color-scrim-mid) 22%,
+        var(--color-scrim-soft) 56%,
+        var(--color-cylinder-scrim) 88%,
         var(--color-obsidian-deep) 100%
-      );
+      ),
+      radial-gradient(
+        ellipse 62% 52% at 50% 58%,
+        transparent 34%,
+        var(--color-scrim-mid) 100%
+      ),
+      url("/images/sections/fight-disciplines-mat-bg.jpg");
     background-size: cover;
-    background-position: center;
+    background-position: center 54%;
+    background-repeat: no-repeat;
   }
 
   .aerial-crosshair-axes {
@@ -2018,26 +2022,21 @@
     scrollbar-color: var(--color-border-dark-strong) var(--color-obsidian-deep);
     background-color: var(--color-dimension-bg);
     background-image:
+      linear-gradient(
+        180deg,
+        var(--color-scrim-heavy) 0%,
+        var(--color-cylinder-scrim) 45%,
+        var(--color-scrim-heavy) 100%
+      ),
       radial-gradient(
         ellipse 48% 42% at 28% 44%,
         var(--color-aerial-radar-wash),
         transparent 72%
       ),
-      linear-gradient(
-        to right,
-        var(--color-aerial-grid) var(--border-hairline),
-        transparent var(--border-hairline)
-      ),
-      linear-gradient(
-        to bottom,
-        var(--color-aerial-grid) var(--border-hairline),
-        transparent var(--border-hairline)
-      );
-    background-size:
-      100% 100%,
-      var(--aerial-grid-size) var(--aerial-grid-size),
-      var(--aerial-grid-size) var(--aerial-grid-size);
+      url("/images/sections/fight-disciplines-mat-bg.jpg");
+    background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
   }
 
   .dimension-shell::-webkit-scrollbar {
@@ -4057,6 +4056,17 @@
     position: relative;
     width: 100%;
     background-color: var(--color-obsidian);
+    background-image:
+      linear-gradient(
+        180deg,
+        var(--color-scrim-heavy) 0%,
+        var(--color-cylinder-scrim) 50%,
+        var(--color-scrim-heavy) 100%
+      ),
+      url("/images/sections/locker-hall-proof-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     color: var(--color-white);
     padding-block: var(--section-pad-y-mob);
     border-top: var(--border-hairline) solid var(--color-border-dark);
@@ -5074,17 +5084,15 @@
     background-color: var(--color-obsidian);
     background-image:
       linear-gradient(
-        to right,
-        var(--color-grid-line) var(--border-hairline),
-        transparent var(--border-hairline)
+        180deg,
+        var(--color-cylinder-scrim) 0%,
+        var(--color-scrim-mid) 50%,
+        var(--color-cylinder-scrim) 100%
       ),
-      linear-gradient(
-        to bottom,
-        var(--color-grid-line) var(--border-hairline),
-        transparent var(--border-hairline)
-      );
-    background-size: var(--hero-grid-size) var(--hero-grid-size);
+      url("/images/sections/locker-hall-proof-bg.jpg");
+    background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
     user-select: none;
     touch-action: pan-y;
   }
@@ -7403,6 +7411,17 @@
   .site-footer {
     width: 100%;
     background-color: var(--color-footer-bg);
+    background-image:
+      linear-gradient(
+        180deg,
+        var(--color-obsidian) 0%,
+        var(--color-scrim-heavy) 58%,
+        var(--color-cylinder-scrim) 100%
+      ),
+      url("/images/sections/ufc-main-event-arena-bg.jpg");
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
     color: var(--color-text-dark-body);
     border-top: var(--border-hairline) solid var(--color-border-dark);
   }

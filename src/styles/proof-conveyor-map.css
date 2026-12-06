@@ -79,7 +79,7 @@
     text-transform: uppercase;
   }
 
-  /* Main Stepped Pyramid Conveyor Stage — Clean Matte Obsidian Editorial Gallery Wall */
+  /* Main Stepped Pyramid Conveyor Stage — Backstage Fight-Club Hall Depth */
   .voku-stage {
     position: relative;
     width: 100%;
@@ -87,19 +87,23 @@
     overflow: hidden;
     background-color: var(--color-obsidian);
     background-image:
-      radial-gradient(
-        ellipse 62% 54% at 50% 48%,
-        var(--color-arena-glow-c) 0%,
-        transparent 72%
-      ),
       linear-gradient(
         180deg,
-        var(--color-obsidian-deep) 0%,
-        transparent 16%,
-        transparent 84%,
+        var(--color-cylinder-scrim) 0%,
+        var(--color-scrim-mid) 22%,
+        var(--color-scrim-soft) 52%,
+        var(--color-cylinder-scrim) 88%,
         var(--color-obsidian-deep) 100%
-      );
-    background-position: center;
+      ),
+      radial-gradient(
+        ellipse 66% 56% at 50% 50%,
+        transparent 30%,
+        var(--color-cylinder-scrim) 100%
+      ),
+      url("/images/sections/locker-hall-proof-bg.jpg");
+    background-size: cover;
+    background-position: center 44%;
+    background-repeat: no-repeat;
     cursor: grab;
     user-select: none;
     touch-action: pan-y;
@@ -654,17 +658,15 @@
     background-color: var(--color-obsidian);
     background-image:
       linear-gradient(
-        to right,
-        var(--color-grid-line) var(--border-hairline),
-        transparent var(--border-hairline)
+        180deg,
+        var(--color-scrim-heavy) 0%,
+        var(--color-cylinder-scrim) 50%,
+        var(--color-scrim-heavy) 100%
       ),
-      linear-gradient(
-        to bottom,
-        var(--color-grid-line) var(--border-hairline),
-        transparent var(--border-hairline)
-      );
-    background-size: var(--hero-grid-size) var(--hero-grid-size);
+      url("/images/sections/locker-hall-proof-bg.jpg");
+    background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
     padding: var(--gutter);
     will-change: transform, opacity;
   }
@@ -734,10 +736,39 @@
   /* ------------------------------------------------------------------------
      COACHES CORNER — EDITORIAL 2-COLUMN REAL CO-FOUNDERS STRIP
      ------------------------------------------------------------------------ */
+  .tape-section-arena {
+    background-color: var(--color-obsidian-deep);
+    background-image:
+      linear-gradient(
+        180deg,
+        var(--color-obsidian-deep) 0%,
+        var(--color-scrim-heavy) 24%,
+        var(--color-cylinder-scrim) 56%,
+        var(--color-scrim-heavy) 84%,
+        var(--color-obsidian-deep) 100%
+      ),
+      url("/images/sections/tale-of-the-tape-gym-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
   .coaches-band {
     position: relative;
     width: 100%;
     background-color: var(--color-obsidian-deep);
+    background-image:
+      linear-gradient(
+        180deg,
+        var(--color-obsidian-deep) 0%,
+        var(--color-scrim-heavy) 32%,
+        var(--color-cylinder-scrim) 70%,
+        var(--color-obsidian-deep) 100%
+      ),
+      url("/images/sections/locker-hall-proof-bg.jpg");
+    background-size: cover;
+    background-position: center 58%;
+    background-repeat: no-repeat;
     color: var(--color-white);
     padding-block: var(--section-pad-y-mob);
     border-bottom: var(--border-hairline) solid var(--color-border-dark);
