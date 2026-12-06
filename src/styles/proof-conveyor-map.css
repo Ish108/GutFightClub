@@ -12,6 +12,17 @@
     width: 100%;
     padding-top: var(--space-5);
     background-color: var(--color-obsidian);
+    background-image:
+      linear-gradient(
+        180deg,
+        var(--color-scrim-mid) 0%,
+        var(--color-scrim-soft) 45%,
+        var(--color-scrim-mid) 100%
+      ),
+      url("/images/sections/locker-hall-proof-bg.jpg");
+    background-size: cover;
+    background-position: center 44%;
+    background-repeat: no-repeat;
     color: var(--color-white);
     border-bottom: var(--border-hairline) solid var(--color-border-dark);
     overflow-x: clip;
@@ -25,7 +36,10 @@
 
   .voku-top-bar {
     width: 100%;
-    background-color: var(--color-obsidian-deep);
+    background-color: var(--color-hud-glass);
+    backdrop-filter: blur(var(--blur-hud));
+    -webkit-backdrop-filter: blur(var(--blur-hud));
+    border-top: var(--border-hairline) solid var(--color-border-dark);
     border-bottom: var(--border-hairline) solid var(--color-border-dark);
   }
 
@@ -79,31 +93,13 @@
     text-transform: uppercase;
   }
 
-  /* Main Stepped Pyramid Conveyor Stage — Backstage Fight-Club Hall Depth */
+  /* Main Stepped Pyramid Conveyor Stage — Translucent over Backstage Fight-Club Hall */
   .voku-stage {
     position: relative;
     width: 100%;
     height: var(--voku-stage-h-mob);
     overflow: hidden;
-    background-color: var(--color-obsidian);
-    background-image:
-      linear-gradient(
-        180deg,
-        var(--color-cylinder-scrim) 0%,
-        var(--color-scrim-mid) 22%,
-        var(--color-scrim-soft) 52%,
-        var(--color-cylinder-scrim) 88%,
-        var(--color-obsidian-deep) 100%
-      ),
-      radial-gradient(
-        ellipse 66% 56% at 50% 50%,
-        transparent 30%,
-        var(--color-cylinder-scrim) 100%
-      ),
-      url("/images/sections/locker-hall-proof-bg.jpg");
-    background-size: cover;
-    background-position: center 44%;
-    background-repeat: no-repeat;
+    background-color: transparent;
     cursor: grab;
     user-select: none;
     touch-action: pan-y;
@@ -501,7 +497,9 @@
   /* Minimalist Centered Voku-Style Bottom Controls Rail */
   .voku-controls-bar {
     width: 100%;
-    background-color: var(--color-obsidian-deep);
+    background-color: var(--color-hud-glass);
+    backdrop-filter: blur(var(--blur-hud));
+    -webkit-backdrop-filter: blur(var(--blur-hud));
     border-top: var(--border-hairline) solid var(--color-border-dark);
   }
 
@@ -659,9 +657,9 @@
     background-image:
       linear-gradient(
         180deg,
-        var(--color-scrim-heavy) 0%,
-        var(--color-cylinder-scrim) 50%,
-        var(--color-scrim-heavy) 100%
+        var(--color-scrim-mid) 0%,
+        var(--color-scrim-soft) 50%,
+        var(--color-scrim-mid) 100%
       ),
       url("/images/sections/locker-hall-proof-bg.jpg");
     background-size: cover;
@@ -741,11 +739,11 @@
     background-image:
       linear-gradient(
         180deg,
-        var(--color-obsidian-deep) 0%,
-        var(--color-scrim-heavy) 24%,
-        var(--color-cylinder-scrim) 56%,
-        var(--color-scrim-heavy) 84%,
-        var(--color-obsidian-deep) 100%
+        var(--color-cylinder-scrim) 0%,
+        var(--color-scrim-mid) 22%,
+        var(--color-scrim-soft) 54%,
+        var(--color-scrim-mid) 86%,
+        var(--color-cylinder-scrim) 100%
       ),
       url("/images/sections/tale-of-the-tape-gym-bg.jpg");
     background-size: cover;
@@ -760,10 +758,9 @@
     background-image:
       linear-gradient(
         180deg,
-        var(--color-obsidian-deep) 0%,
-        var(--color-scrim-heavy) 32%,
-        var(--color-cylinder-scrim) 70%,
-        var(--color-obsidian-deep) 100%
+        var(--color-scrim-mid) 0%,
+        var(--color-scrim-soft) 48%,
+        var(--color-scrim-mid) 100%
       ),
       url("/images/sections/locker-hall-proof-bg.jpg");
     background-size: cover;

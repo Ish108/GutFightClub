@@ -145,16 +145,16 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Deep Obsidian Championship Arena Stage (Photographic Depth — Zero Graph-Paper Grid) */
+  /* Deep Obsidian Championship Arena Stage (Visible Photographic Arena Depth) */
   .hero-arena-bg {
     background-color: var(--color-obsidian-deep);
     background-image:
       linear-gradient(
         180deg,
-        var(--color-scrim-heavy) 0%,
-        var(--color-cylinder-scrim) 34%,
-        var(--color-scrim-heavy) 80%,
-        var(--color-obsidian-deep) 100%
+        var(--color-scrim-mid) 0%,
+        var(--color-scrim-soft) 38%,
+        var(--color-scrim-mid) 78%,
+        var(--color-cylinder-scrim) 100%
       ),
       radial-gradient(ellipse 46% 42% at 50% 42%, var(--color-arena-glow-c), transparent 72%),
       radial-gradient(ellipse 38% 46% at 24% 50%, var(--color-arena-glow-s), transparent 74%),
@@ -960,9 +960,9 @@
       ),
       linear-gradient(
         180deg,
-        var(--color-cylinder-scrim) 0%,
-        var(--color-scrim-mid) 45%,
-        var(--color-cylinder-scrim) 100%
+        var(--color-scrim-mid) 0%,
+        var(--color-scrim-soft) 48%,
+        var(--color-scrim-mid) 100%
       ),
       url("/images/sections/tale-of-the-tape-gym-bg.jpg");
     background-size: cover;
@@ -1333,16 +1333,11 @@
     background-image:
       linear-gradient(
         180deg,
-        var(--color-cylinder-scrim) 0%,
-        var(--color-scrim-mid) 22%,
-        var(--color-scrim-soft) 56%,
-        var(--color-cylinder-scrim) 88%,
-        var(--color-obsidian-deep) 100%
-      ),
-      radial-gradient(
-        ellipse 62% 52% at 50% 58%,
-        transparent 34%,
-        var(--color-scrim-mid) 100%
+        var(--color-scrim-mid) 0%,
+        var(--color-scrim-soft) 24%,
+        transparent 56%,
+        var(--color-scrim-mid) 92%,
+        var(--color-cylinder-scrim) 100%
       ),
       url("/images/sections/fight-disciplines-mat-bg.jpg");
     background-size: cover;
@@ -2024,9 +2019,9 @@
     background-image:
       linear-gradient(
         180deg,
-        var(--color-scrim-heavy) 0%,
-        var(--color-cylinder-scrim) 45%,
-        var(--color-scrim-heavy) 100%
+        var(--color-scrim-mid) 0%,
+        var(--color-scrim-soft) 45%,
+        var(--color-scrim-mid) 100%
       ),
       radial-gradient(
         ellipse 48% 42% at 28% 44%,
@@ -4059,9 +4054,9 @@
     background-image:
       linear-gradient(
         180deg,
-        var(--color-scrim-heavy) 0%,
-        var(--color-cylinder-scrim) 50%,
-        var(--color-scrim-heavy) 100%
+        var(--color-scrim-mid) 0%,
+        var(--color-scrim-soft) 46%,
+        var(--color-scrim-mid) 100%
       ),
       url("/images/sections/locker-hall-proof-bg.jpg");
     background-size: cover;
@@ -7414,9 +7409,9 @@
     background-image:
       linear-gradient(
         180deg,
-        var(--color-obsidian) 0%,
-        var(--color-scrim-heavy) 58%,
-        var(--color-cylinder-scrim) 100%
+        var(--color-cylinder-scrim) 0%,
+        var(--color-scrim-mid) 45%,
+        var(--color-scrim-soft) 100%
       ),
       url("/images/sections/ufc-main-event-arena-bg.jpg");
     background-size: cover;
@@ -7613,7 +7608,7 @@
   .portal-threshold {
     position: relative;
     min-height: var(--portal-threshold-h-mob);
-    background-color: var(--color-portal-bg);
+    background-color: var(--color-scrim-mid);
     border-top: var(--border-hairline) solid var(--color-border-dark);
     display: flex;
     align-items: center;
