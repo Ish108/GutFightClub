@@ -751,74 +751,220 @@
     background-repeat: no-repeat;
   }
 
-  .coaches-band {
+  /* ------------------------------------------------------------------------
+     COACHES CORNER — "SWEEP THE SPOTLIGHT" INTERACTIVE FRAMELESS ARENA STAGE
+     Zero cards, zero mugshot boxes — live pivoting overhead beam over cutouts.
+     ------------------------------------------------------------------------ */
+  .spotlight-coaches-section {
     position: relative;
     width: 100%;
+    background-color: var(--color-obsidian-deep);
+    color: var(--color-white);
+    border-bottom: var(--border-hairline) solid var(--color-border-dark);
+    overflow: hidden;
+    scroll-margin-top: var(--topbar-height);
+  }
+
+  .spotlight-stage {
+    position: relative;
+    width: 100%;
+    min-height: clamp(42rem, 86svh, 54rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-block: var(--space-8) var(--space-7);
     background-color: var(--color-obsidian-deep);
     background-image:
       linear-gradient(
         180deg,
-        var(--color-scrim-mid) 0%,
-        var(--color-scrim-soft) 48%,
-        var(--color-scrim-mid) 100%
+        var(--color-cylinder-scrim) 0%,
+        var(--color-scrim-mid) 36%,
+        var(--color-scrim-mid) 72%,
+        var(--color-obsidian-deep) 100%
       ),
       url("/images/sections/locker-hall-proof-bg.jpg");
     background-size: cover;
-    background-position: center 58%;
+    background-position: center 46%;
     background-repeat: no-repeat;
-    color: var(--color-white);
-    padding-block: var(--section-pad-y-mob);
-    border-bottom: var(--border-hairline) solid var(--color-border-dark);
-    scroll-margin-top: var(--topbar-height);
+    isolation: isolate;
+    --spot-x: 28%;
+    --spot-y: 58%;
+    --spot-angle: 18deg;
   }
 
-  @media (min-width: 48rem) {
-    .coaches-band {
-      padding-block: var(--section-pad-y);
-    }
+  /* Overhead Arena Rig Housing */
+  .spotlight-rig-housing {
+    position: absolute;
+    top: var(--space-0);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: var(--z-stage);
+    width: var(--space-8);
+    height: var(--space-2);
+    background-color: var(--color-obsidian);
+    border: var(--border-hairline) solid var(--color-border-dark-strong);
+    border-top: var(--space-0);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    pointer-events: none;
   }
 
-  .coaches-inner {
+  .spotlight-rig-lamp {
+    width: 72%;
+    height: var(--space-1);
+    background: radial-gradient(
+      ellipse at center,
+      var(--color-white) 0%,
+      var(--color-spot-lamp-mid) 65%,
+      transparent 100%
+    );
+    opacity: 0.85;
+  }
+
+  /* Pivoting Volumetric Overhead Spotlight Beam (Blur on Parent -> Zero Hard Trapezoid Edges!) */
+  .spotlight-beam-layer {
+    position: absolute;
+    inset: var(--space-0);
+    z-index: var(--z-base);
+    overflow: hidden;
+    pointer-events: none;
+    filter: blur(var(--blur-spot-beam));
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      var(--color-obsidian) 0%,
+      var(--color-cylinder-scrim) 58%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      180deg,
+      var(--color-obsidian) 0%,
+      var(--color-cylinder-scrim) 58%,
+      transparent 100%
+    );
+  }
+
+  .spotlight-beam-cone {
+    position: absolute;
+    top: calc(var(--space-2) * -1);
+    left: 50%;
+    width: clamp(24rem, 52vw, 48rem);
+    height: 118%;
+    transform-origin: 50% 0%;
+    transform: translateX(-50%) rotate(var(--spot-angle));
+    clip-path: polygon(47% 0%, 53% 0%, 100% 100%, 0% 100%);
+    background: linear-gradient(
+      180deg,
+      var(--color-spot-lamp-mid) 0%,
+      var(--color-arena-glow-s) 36%,
+      var(--color-red-glow) 68%,
+      transparent 100%
+    );
+    opacity: 0.52;
+    will-change: transform;
+  }
+
+  .spotlight-beam-core {
+    position: absolute;
+    top: calc(var(--space-1) * -1);
+    left: 50%;
+    width: clamp(14rem, 26vw, 24rem);
+    height: 106%;
+    transform-origin: 50% 0%;
+    transform: translateX(-50%) rotate(var(--spot-angle));
+    clip-path: polygon(48% 0%, 52% 0%, 92% 100%, 8% 100%);
+    background: linear-gradient(
+      180deg,
+      var(--color-spot-lamp-core) 0%,
+      var(--color-spot-lamp-red) 42%,
+      transparent 94%
+    );
+    opacity: 0.36;
+    will-change: transform;
+  }
+
+  /* Dynamic Floor Light Pool Following the Spotlight */
+  .spotlight-floor-pool {
+    position: absolute;
+    left: var(--spot-x);
+    top: var(--spot-y);
+    z-index: var(--z-base);
+    width: clamp(20rem, 42vw, 38rem);
+    height: clamp(16rem, 36vw, 30rem);
+    transform: translate(-50%, -50%);
+    border-radius: var(--radius-circle);
+    background: radial-gradient(
+      ellipse at center,
+      var(--color-spot-lamp-mid) 0%,
+      var(--color-red-glow) 36%,
+      transparent 72%
+    );
+    opacity: 0.56;
+    pointer-events: none;
+    will-change: left, top;
+  }
+
+  /* Giant Sculptural Outlined Watermark Typography */
+  .spotlight-watermark-wrap {
+    position: absolute;
+    inset: var(--space-0);
+    z-index: var(--z-watermark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: var(--space-8);
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .spotlight-watermark-text {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 16vw, 15rem);
+    line-height: var(--leading-none);
+    letter-spacing: var(--tracking-watermark);
+    text-transform: uppercase;
+    color: transparent;
+    -webkit-text-stroke: var(--border-hairline) var(--color-watermark-stroke);
+    opacity: 0.44;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  /* Top Editorial Header + Corner Switcher */
+  .spotlight-header {
+    position: relative;
+    z-index: var(--z-hud);
     width: 100%;
     max-width: var(--container-wide);
     margin-inline: auto;
     padding-inline: var(--gutter-mobile);
     display: flex;
     flex-direction: column;
-    gap: var(--space-7);
-  }
-
-  @media (min-width: 48rem) {
-    .coaches-inner {
-      padding-inline: var(--gutter);
-      gap: var(--space-8);
-    }
-  }
-
-  .coaches-header {
-    display: flex;
-    flex-direction: column;
     align-items: flex-start;
     justify-content: space-between;
     gap: var(--space-4);
-    padding-bottom: var(--space-5);
-    border-bottom: var(--border-hairline) solid var(--color-border-dark);
   }
 
-  @media (min-width: 56rem) {
-    .coaches-header {
+  @media (min-width: 48rem) {
+    .spotlight-header {
+      padding-inline: var(--gutter);
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .spotlight-header {
       flex-direction: row;
       align-items: flex-end;
     }
   }
 
-  .coaches-header-copy {
+  .spotlight-header-copy {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
+    gap: var(--space-2);
   }
 
-  .coaches-heading {
+  .spotlight-heading {
     margin: var(--space-0);
     font-family: var(--font-display);
     font-size: var(--text-display-md);
@@ -828,118 +974,336 @@
     text-transform: uppercase;
   }
 
-  .coaches-cta {
+  .spotlight-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  @media (min-width: 60rem) {
+    .spotlight-controls {
+      align-items: flex-end;
+    }
+  }
+
+  .spotlight-hint {
+    font-family: var(--font-cond);
+    font-size: var(--text-micro);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-eyebrow);
+    color: var(--color-text-dark-muted);
+    text-transform: uppercase;
+  }
+
+  .spotlight-switcher {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .spotlight-switch-btn {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    padding: var(--space-3) var(--space-5);
+    padding: var(--space-2) var(--space-4);
+    background-color: var(--color-hud-glass);
+    backdrop-filter: blur(var(--blur-hud));
+    -webkit-backdrop-filter: blur(var(--blur-hud));
     border: var(--border-hairline) solid var(--color-border-dark-strong);
-    background-color: var(--color-surface-card);
-    color: var(--color-white);
+    color: var(--color-text-dark-secondary);
     font-family: var(--font-cond);
     font-size: var(--text-xs);
     font-weight: var(--weight-bold);
     letter-spacing: var(--tracking-hud);
     text-transform: uppercase;
+    cursor: pointer;
     transition:
       border-color var(--dur-fast) var(--ease-impact),
-      background-color var(--dur-fast) var(--ease-impact);
+      background-color var(--dur-fast) var(--ease-impact),
+      color var(--dur-fast) var(--ease-impact);
   }
 
-  .coaches-cta:hover {
+  .spotlight-switch-btn:hover {
+    border-color: var(--color-canvas);
+    color: var(--color-white);
+  }
+
+  .spotlight-switch-btn[data-active="true"] {
+    background-color: var(--color-red);
     border-color: var(--color-red);
-    background-color: var(--color-obsidian);
+    color: var(--color-white);
   }
 
-  .coaches-grid {
+  .spotlight-switch-idx {
+    opacity: 0.72;
+  }
+
+  /* Center Frameless Two-Coach Stage (Zero Cards!) */
+  .spotlight-fighters-arena {
+    position: relative;
+    z-index: var(--z-stage);
+    width: 100%;
+    max-width: var(--container-wide);
+    margin-inline: auto;
+    padding-inline: var(--gutter-mobile);
+    flex: 1 1 auto;
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-6);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: var(--space-3);
+    min-height: clamp(22rem, 48svh, 33rem);
+    margin-top: var(--space-4);
   }
 
-  @media (min-width: 56rem) {
-    .coaches-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (min-width: 48rem) {
+    .spotlight-fighters-arena {
+      padding-inline: var(--gutter);
       gap: var(--space-7);
     }
   }
 
-  .coach-card {
+  .spotlight-fighter-slot {
+    position: relative;
+    height: clamp(21rem, 46svh, 32rem);
     display: flex;
     flex-direction: column;
-    background-color: var(--color-obsidian);
-    border: var(--border-hairline) solid var(--color-border-dark-strong);
-    border-top: var(--border-accent) solid var(--color-red);
-    overflow: hidden;
+    align-items: center;
+    justify-content: flex-end;
+    cursor: pointer;
+    outline: none;
   }
 
-  .coach-portrait-wrap {
+  .spotlight-fighter-slot:focus-visible {
+    outline: var(--focus-width) solid var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  /* Crimson Stance Floor Halo */
+  .spotlight-stance-ring {
+    position: absolute;
+    bottom: var(--space-2);
+    left: 50%;
+    width: clamp(11rem, 24vw, 22rem);
+    height: var(--space-8);
+    transform: translateX(-50%) scale(0.84);
+    border-radius: var(--radius-circle);
+    background: radial-gradient(
+      ellipse at center,
+      var(--color-red-glow) 0%,
+      transparent 70%
+    );
+    border-bottom: var(--border-bold) solid var(--color-red);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity var(--dur-base) var(--ease-impact),
+      transform var(--dur-base) var(--ease-impact);
+  }
+
+  .spotlight-fighter-slot[data-lit="true"] .spotlight-stance-ring {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+
+  /* Frameless Full-Height Fighter Cutout */
+  .spotlight-cutout-wrap {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 10;
-    background-color: var(--color-obsidian-deep);
-    background-image:
-      radial-gradient(
-        ellipse 62% 58% at 50% 24%,
-        var(--color-arena-glow-s) 0%,
-        transparent 70%
-      ),
-      radial-gradient(
-        ellipse 55% 48% at 50% 78%,
-        var(--color-red-glow) 0%,
-        transparent 74%
-      );
-    overflow: hidden;
-  }
-
-  .coach-portrait-img {
-    object-fit: cover;
-    object-position: center top;
-  }
-
-  .coach-portrait-scrim {
-    position: absolute;
-    inset: var(--space-0);
-    background: linear-gradient(
-      to top,
-      var(--color-obsidian) 0%,
-      transparent 48%
-    );
+    max-width: clamp(13rem, 30vw, 25rem);
+    height: 100%;
+    transform-origin: bottom center;
+    transform: scale(0.94);
+    filter: brightness(0.32) saturate(0.18) contrast(1.18);
+    transition:
+      transform var(--dur-slow) var(--ease-impact),
+      filter var(--dur-slow) var(--ease-impact);
     pointer-events: none;
   }
 
-  .coach-discipline-badge {
+  .spotlight-fighter-slot[data-lit="true"] .spotlight-cutout-wrap {
+    transform: scale(1.04);
+    filter: brightness(1.06) saturate(1.06) contrast(1.04);
+  }
+
+  .spotlight-cutout-img {
+    object-fit: contain;
+    object-position: bottom center;
+  }
+
+  /* Floating Frameless Kinetic Callouts in Open Air */
+  .spotlight-callouts {
     position: absolute;
-    top: var(--space-4);
-    left: var(--space-4);
+    top: 22%;
+    z-index: var(--z-hud);
+    margin: var(--space-0);
+    padding: var(--space-0);
+    list-style: none;
+    display: none;
+    flex-direction: column;
+    gap: var(--space-2);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity var(--dur-base) var(--ease-impact),
+      transform var(--dur-base) var(--ease-impact);
+  }
+
+  @media (min-width: 60rem) {
+    .spotlight-callouts {
+      display: flex;
+    }
+  }
+
+  .spotlight-fighter-slot[data-side="left"] .spotlight-callouts {
+    left: var(--space-0);
+    transform: translateX(calc(var(--space-4) * -1));
+  }
+
+  .spotlight-fighter-slot[data-side="right"] .spotlight-callouts {
+    right: var(--space-0);
+    align-items: flex-end;
+    transform: translateX(var(--space-4));
+  }
+
+  .spotlight-fighter-slot[data-lit="true"] .spotlight-callouts {
+    opacity: 1;
+    transform: translateX(var(--space-0));
+  }
+
+  .spotlight-callout-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
     padding: var(--space-1) var(--space-3);
+    background-color: var(--color-hud-glass);
+    backdrop-filter: blur(var(--blur-hud));
+    -webkit-backdrop-filter: blur(var(--blur-hud));
+    border-left: var(--border-bold) solid var(--color-red);
+    font-family: var(--font-cond);
+    font-size: var(--text-micro);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-hud);
+    color: var(--color-white);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .spotlight-callout-num {
+    color: var(--color-red);
+  }
+
+  .spotlight-callout-label {
+    color: var(--color-canvas);
+  }
+
+  /* Minimal Floor Corner Tag */
+  .spotlight-corner-tag {
+    position: relative;
+    z-index: var(--z-hud);
+    margin-top: calc(var(--space-5) * -1);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    background-color: var(--color-hud-glass);
+    backdrop-filter: blur(var(--blur-hud));
+    -webkit-backdrop-filter: blur(var(--blur-hud));
+    border: var(--border-hairline) solid var(--color-border-dark-strong);
+    font-family: var(--font-cond);
+    font-size: var(--text-micro);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-eyebrow);
+    color: var(--color-text-dark-secondary);
+    text-transform: uppercase;
+    transition:
+      border-color var(--dur-fast) var(--ease-impact),
+      color var(--dur-fast) var(--ease-impact);
+  }
+
+  .spotlight-fighter-slot[data-lit="true"] .spotlight-corner-tag {
+    border-color: var(--color-red);
+    color: var(--color-white);
+  }
+
+  .spotlight-corner-dot {
+    width: var(--space-1);
+    height: var(--space-1);
+    border-radius: var(--radius-circle);
+    background-color: var(--color-text-dark-muted);
+  }
+
+  .spotlight-fighter-slot[data-lit="true"] .spotlight-corner-dot {
+    background-color: var(--color-red);
+  }
+
+  /* Frameless UFC Broadcast Lower-Third Chyron */
+  .spotlight-chyron {
+    position: relative;
+    z-index: var(--z-hud);
+    width: calc(100% - var(--gutter-mobile) * 2);
+    max-width: var(--container-wide);
+    margin: var(--space-5) auto var(--space-0);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-5);
+    background-color: var(--color-hud-glass);
+    backdrop-filter: blur(var(--blur-hud));
+    -webkit-backdrop-filter: blur(var(--blur-hud));
+    border: var(--border-hairline) solid var(--color-border-dark-strong);
+    border-left: var(--border-accent) solid var(--color-red);
+  }
+
+  @media (min-width: 48rem) {
+    .spotlight-chyron {
+      width: calc(100% - var(--gutter) * 2);
+      padding: var(--space-6);
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .spotlight-chyron {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-7);
+    }
+  }
+
+  .spotlight-chyron-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-width: var(--measure);
+  }
+
+  .spotlight-chyron-kicker-row {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .spotlight-chyron-idx {
+    padding: var(--space-0) var(--space-2);
     background-color: var(--color-red);
     color: var(--color-white);
     font-family: var(--font-cond);
     font-size: var(--text-micro);
     font-weight: var(--weight-bold);
-    letter-spacing: var(--tracking-eyebrow);
-    text-transform: uppercase;
+    letter-spacing: var(--tracking-hud);
   }
 
-  .coach-body {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    padding: var(--space-6);
-  }
-
-  .coach-role {
-    margin: var(--space-0);
+  .spotlight-chyron-role {
     font-family: var(--font-cond);
-    font-size: var(--text-micro);
+    font-size: var(--text-xs);
     font-weight: var(--weight-bold);
     letter-spacing: var(--tracking-eyebrow);
     color: var(--color-red);
     text-transform: uppercase;
   }
 
-  .coach-name {
+  .spotlight-chyron-name {
     margin: var(--space-0);
     font-family: var(--font-display);
     font-size: var(--text-display-sm);
@@ -949,45 +1313,34 @@
     text-transform: uppercase;
   }
 
-  .coach-summary {
+  .spotlight-chyron-summary {
     margin: var(--space-0);
     font-size: var(--text-body);
     line-height: var(--leading-body);
     color: var(--color-text-dark-body);
   }
 
-  .coach-focus-list {
-    margin: var(--space-2) var(--space-0) var(--space-0) var(--space-0);
-    padding: var(--space-0);
-    list-style: none;
+  .spotlight-chyron-actions {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-start;
     gap: var(--space-2);
+    flex-shrink: 0;
   }
 
-  .coach-focus-item {
-    padding: var(--space-1) var(--space-3);
-    border: var(--border-hairline) solid var(--color-border-dark-strong);
-    background-color: var(--color-surface-card);
+  @media (min-width: 60rem) {
+    .spotlight-chyron-actions {
+      align-items: flex-end;
+    }
+  }
+
+  .spotlight-chyron-meta {
     font-family: var(--font-cond);
     font-size: var(--text-micro);
     font-weight: var(--weight-semibold);
     letter-spacing: var(--tracking-hud);
-    color: var(--color-canvas);
-    text-transform: uppercase;
-  }
-
-  .coaches-schedule-note {
-    margin: var(--space-0);
-    padding-top: var(--space-4);
-    border-top: var(--border-hairline) solid var(--color-border-dark);
-    font-family: var(--font-cond);
-    font-size: var(--text-micro);
-    font-weight: var(--weight-bold);
-    letter-spacing: var(--tracking-eyebrow);
     color: var(--color-text-dark-muted);
     text-transform: uppercase;
-    text-align: center;
   }
 
   /* ------------------------------------------------------------------------
